@@ -4,6 +4,7 @@ import Avatar from './Avatar.jsx';
 import { TEAM } from '../lib/constants.js';
 import { DUE_STYLE, dueInfo } from '../lib/due.js';
 import DueChip from './DueChip.jsx';
+import { hasRealContext } from '../lib/context.js';
 
 export default function TaskCard({ task, onOpen, onHandoff, highlighted, now }) {
   const open = () => onOpen(task);
@@ -27,9 +28,14 @@ export default function TaskCard({ task, onOpen, onHandoff, highlighted, now }) 
       {task.description && (
         <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-ink-muted">{task.description}</p>
       )}
-      {task.dueDate && (
-        <div className="mt-3">
+      {(task.dueDate || hasRealContext(task)) && (
+        <div className="mt-3 flex flex-wrap items-center gap-1.5">
           <DueChip task={task} now={now} />
+          {hasRealContext(task) && (
+            <span title="Has a context briefing" className="inline-flex items-center gap-1 rounded-full bg-brand-primary/10 px-2 py-0.5 font-mono text-[10px] font-medium text-brand-primary ring-1 ring-brand-primary/20">
+              ✦ context{task.contextTool ? ` · ${task.contextTool}` : ''}
+            </span>
+          )}
         </div>
       )}
       <div className="mt-3 flex items-center justify-between gap-2 border-t border-slate-900/5 pt-3">

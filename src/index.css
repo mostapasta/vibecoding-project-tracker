@@ -45,3 +45,11 @@ body::after  { background: #F0ABFC; bottom: -12rem; right: -8rem; } /* fuchsia-3
 @media (prefers-reduced-motion: reduce) {
   .toast-in, .modal-in, .handoff-flash { animation: none; }
 }
+
+/* Markdown preview for the Context field (M9) */
+.md-preview h3 { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 0.95rem; margin: 0.9rem 0 0.25rem; }
+.md-preview h3:first-child, .md-preview h4:first-child { margin-top: 0; }
+.md-preview h4 { font-weight: 600; margin: 0.75rem 0 0.25rem; }
+.md-preview p { margin: 0.2rem 0; color: #334155; }
+.md-preview ul { list-style: disc; padding-left: 1.25rem; margin: 0.25rem 0; }
+.md-preview code { font-family: 'JetBrains Mono', monospace; font-size: 0.8em; background: rgba(99,102,241,0.08); padding: 0.1rem 0.3rem; border-radius: 0.3rem; }

@@ -4,6 +4,8 @@ import { BTN_DANGER, BTN_GHOST, BTN_PRIMARY, INPUT, LABEL } from '../lib/ui.js';
 import { TrashIcon, XIcon } from './Icons.jsx';
 import TypeBadge, { TYPE_STYLE } from './TypeBadge.jsx';
 import DueChip from './DueChip.jsx';
+import ContextField from './ContextField.jsx';
+import { CONTEXT_TEMPLATE } from '../lib/context.js';
 
 const emptyDraft = (status = 'todo') => ({
   title: '',
@@ -12,6 +14,9 @@ const emptyDraft = (status = 'todo') => ({
   status,
   assignee: TEAM[0],
   dueDate: '',
+  context: CONTEXT_TEMPLATE,
+  contextTool: '',
+  contextUpdatedAt: null,
 });
 
 /**
@@ -20,7 +25,9 @@ const emptyDraft = (status = 'todo') => ({
  */
 export default function TaskModal({ task, defaultStatus, onSave, onDelete, onClose }) {
   const isEdit = Boolean(task);
-  const [draft, setDraft] = useState(() => (task ? { ...task } : emptyDraft(defaultStatus)));
+  const [draft, setDraft] = useState(() =>
+    task ? { ...task, context: task.context || CONTEXT_TEMPLATE } : emptyDraft(defaultStatus)
+  );
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [touched, setTouched] = useState(false);
   const titleRef = useRef(null);
@@ -60,7 +67,7 @@ export default function TaskModal({ task, defaultStatus, onSave, onDelete, onClo
         aria-modal="true"
         aria-labelledby="task-modal-title"
         onSubmit={submit}
-        className="modal-in flex max-h-[90vh] w-full max-w-lg flex-col overflow-hidden rounded-3xl border border-white/70 bg-white/80 shadow-2xl backdrop-blur-xl"
+        className="modal-in flex max-h-[90vh] w-full max-w-4xl flex-col overflow-hidden rounded-3xl border border-white/70 bg-white/80 shadow-2xl backdrop-blur-xl"
       >
         <header className="flex items-center justify-between px-6 pt-6">
           <div className="flex items-center gap-3">
@@ -74,7 +81,8 @@ export default function TaskModal({ task, defaultStatus, onSave, onDelete, onClo
           </button>
         </header>
 
-        <div className="flex flex-col gap-5 overflow-y-auto px-6 py-5">
+        <div className="grid gap-6 overflow-y-auto px-6 py-5 md:grid-cols-[1fr_1.15fr]">
+          <div className="flex flex-col gap-5">
           <div>
             <label htmlFor="f-title" className={LABEL}>Title</label>
             <input
@@ -135,6 +143,9 @@ export default function TaskModal({ task, defaultStatus, onSave, onDelete, onClo
               <DueChip task={draft} />
             </div>
           </div>
+          </div>
+
+          <ContextField draft={draft} onChange={(patch) => setDraft((d) => ({ ...d, ...patch }))} />
         </div>
 
         <footer className="flex items-center justify-between gap-3 border-t border-slate-900/5 bg-white/40 px-6 py-4">
