@@ -131,24 +131,24 @@ export default function FocusMode({ task, onClose, onFinish, onDiscard }) {
   const progress = 1 - remaining / total;
 
   return (
-    <div className="focus-in fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-slate-900/40 p-4 backdrop-blur-md">
+    <div className="focus-in fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-[#3B2A1E]/35 p-4 backdrop-blur-md">
       <div
         role="dialog"
         aria-modal="true"
         aria-label={`Focus on ${task.title}`}
-        className="focus-panel relative w-full max-w-xl overflow-hidden rounded-[28px] border border-white/10 bg-[#0B0A1A] text-white shadow-2xl shadow-indigo-950/50"
+        className="focus-panel relative w-full max-w-xl overflow-hidden rounded-[28px] border border-white/10 bg-[#231914] text-[#FFF4EC] shadow-2xl shadow-[#3B2A1E]/50"
       >
       {/* Aurora, inside the panel */}
       <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
         <div className={`aurora aurora-1 ${running ? 'is-running' : ''}`} />
         <div className={`aurora aurora-2 ${running ? 'is-running' : ''}`} />
         <div className={`aurora aurora-3 ${running ? 'is-running' : ''}`} />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_10%,rgba(11,10,26,0.85)_90%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_10%,rgba(35,25,20,0.82)_90%)]" />
       </div>
 
       <header className="relative flex items-center justify-between px-6 pt-5">
-        <p className="flex items-center gap-2 font-heading text-xs font-semibold uppercase tracking-[0.14em] text-white/60">
-          <span className={`h-2 w-2 rounded-full ${running ? 'animate-pulse bg-fuchsia-400' : 'bg-white/30'}`} /> Focus session
+        <p className="flex items-center gap-2 font-heading text-xs font-semibold uppercase tracking-[0.14em] text-[#FFDCC2]/70">
+          <span className={`h-2 w-2 rounded-full ${running ? 'animate-pulse bg-[#FFB68A]' : 'bg-white/30'}`} /> Focus session
         </p>
         <button
           onClick={() => (started || phase === 'reflect' ? setConfirmDiscard(true) : onDiscard())}
@@ -159,18 +159,20 @@ export default function FocusMode({ task, onClose, onFinish, onDiscard }) {
       </header>
 
       {confirmDiscard && (
-        <div className="reflect-in absolute inset-x-6 top-14 z-10 flex items-center justify-between gap-3 rounded-2xl border border-white/15 bg-[#1a1830]/95 px-4 py-3 text-sm shadow-xl backdrop-blur-md">
+        <div className="reflect-in absolute inset-x-6 top-14 z-10 flex items-center justify-between gap-3 rounded-2xl border border-white/15 bg-[#33251D]/95 px-4 py-3 text-sm shadow-xl backdrop-blur-md">
           <span className="text-white/85">Discard this focus session? Nothing will be saved.</span>
           <span className="flex shrink-0 gap-2">
             <button onClick={() => setConfirmDiscard(false)} className="rounded-full px-3 py-1.5 text-xs font-medium text-white/70 hover:text-white">Keep going</button>
-            <button onClick={onDiscard} className="rounded-full bg-rose-500 px-3 py-1.5 text-xs font-semibold text-white hover:bg-rose-400">Discard</button>
+            <button onClick={onDiscard} className="rounded-full bg-[#E8735A] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#F08A72]">Discard</button>
           </span>
         </div>
       )}
 
       <main className="relative flex flex-col items-center px-8 pb-8 pt-6 text-center">
         <div className="mb-3 flex items-center gap-3">
-          <TypeBadge type={task.type} />
+          <span className="rounded-full ring-1 ring-[#FFDCC2]/40">
+            <TypeBadge type={task.type} />
+          </span>
           <span className="flex items-center gap-2 text-xs text-white/60">
             <Avatar name={task.assignee} size="sm" /> {task.assignee}
           </span>
@@ -180,7 +182,7 @@ export default function FocusMode({ task, onClose, onFinish, onDiscard }) {
         {phase === 'focus' ? (
           <>
             <div className="mt-5 w-full rounded-2xl border border-white/10 bg-white/[0.06] px-5 py-3 backdrop-blur-md">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-indigo-200/80">Your next step</p>
+              <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#FFDCC2]/80">Your next step</p>
               <p className="mt-1 whitespace-pre-line text-sm text-white/85">
                 {step || task.description || 'Decide the smallest next step, then start the timer.'}
               </p>
@@ -191,8 +193,8 @@ export default function FocusMode({ task, onClose, onFinish, onDiscard }) {
               <svg viewBox="0 0 200 200" className="h-full w-full -rotate-90">
                 <defs>
                   <linearGradient id="focus-grad" x1="0" y1="0" x2="1" y2="1">
-                    <stop offset="0%" stopColor="#818CF8" />
-                    <stop offset="100%" stopColor="#E879F9" />
+                    <stop offset="0%" stopColor="#FFB68A" />
+                    <stop offset="100%" stopColor="#FFB1C8" />
                   </linearGradient>
                 </defs>
                 <circle cx="100" cy="100" r={R} fill="none" stroke="rgba(255,255,255,0.08)" strokeWidth="6" />
@@ -223,7 +225,7 @@ export default function FocusMode({ task, onClose, onFinish, onDiscard }) {
                     role="radio"
                     aria-checked={minutes === m}
                     onClick={() => pickLength(m)}
-                    className={`rounded-full px-4 py-1.5 text-xs font-semibold transition ${minutes === m ? 'bg-white text-[#0B0A1A]' : 'bg-white/10 text-white/70 hover:bg-white/15'}`}
+                    className={`rounded-full px-4 py-1.5 text-xs font-semibold transition ${minutes === m ? 'bg-white text-[#231914]' : 'bg-white/10 text-white/70 hover:bg-white/15'}`}
                   >
                     {m} min
                   </button>
@@ -234,7 +236,7 @@ export default function FocusMode({ task, onClose, onFinish, onDiscard }) {
             <div className="flex items-center gap-3">
               <button
                 onClick={toggle}
-                className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-indigo-500 to-fuchsia-500 px-7 py-3 text-sm font-semibold shadow-lg shadow-fuchsia-500/30 transition hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#FFB68A] to-[#FFB1C8] px-7 py-3 text-sm font-semibold text-[#231914] shadow-lg shadow-[#FFB68A]/25 transition hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
               >
                 {running ? <PauseIcon size={16} /> : <StartIcon size={16} />}
                 {running ? 'Pause' : started ? 'Resume' : 'Start focus'}
@@ -261,14 +263,14 @@ export default function FocusMode({ task, onClose, onFinish, onDiscard }) {
                   role="radio"
                   aria-checked={outcome === o.id}
                   onClick={() => setOutcome(o.id)}
-                  className={`flex-1 rounded-xl px-3 py-2 text-xs font-semibold transition ${outcome === o.id ? 'bg-white text-[#0B0A1A]' : 'bg-white/10 text-white/70 hover:bg-white/15'}`}
+                  className={`flex-1 rounded-xl px-3 py-2 text-xs font-semibold transition ${outcome === o.id ? 'bg-white text-[#231914]' : 'bg-white/10 text-white/70 hover:bg-white/15'}`}
                 >
                   {o.emoji} {o.label}
                 </button>
               ))}
             </div>
 
-            <label htmlFor="focus-note" className="mt-5 block text-[11px] font-semibold uppercase tracking-[0.14em] text-indigo-200/80">
+            <label htmlFor="focus-note" className="mt-5 block text-[11px] font-semibold uppercase tracking-[0.14em] text-[#FFDCC2]/80">
               What did you try?
             </label>
             <textarea
@@ -278,17 +280,17 @@ export default function FocusMode({ task, onClose, onFinish, onDiscard }) {
               value={note}
               onChange={(e) => setNote(e.target.value)}
               placeholder="e.g. Asked Claude to refactor the card with backdrop-blur-md; Safari still blurry."
-              className="mt-2 w-full resize-none rounded-xl border border-white/10 bg-black/20 px-3 py-2.5 font-mono text-[13px] text-white placeholder:text-white/30 focus:border-fuchsia-300/60 focus:outline-none focus:ring-4 focus:ring-fuchsia-400/15"
+              className="mt-2 w-full resize-none rounded-xl border border-white/10 bg-black/20 px-3 py-2.5 font-mono text-[13px] text-white placeholder:text-white/30 focus:border-[#FFB68A]/60 focus:outline-none focus:ring-4 focus:ring-[#FFB68A]/15"
             />
 
-            <p className="mt-5 text-[11px] font-semibold uppercase tracking-[0.14em] text-indigo-200/80">Move task to</p>
+            <p className="mt-5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#FFDCC2]/80">Move task to</p>
             <div className="mt-2 grid grid-cols-4 gap-1.5 rounded-xl bg-white/5 p-1">
               {STAGES.map((s) => (
                 <button
                   key={s.id}
                   onClick={() => setStatus(s.id)}
                   aria-pressed={status === s.id}
-                  className={`rounded-lg px-2 py-1.5 text-[11px] font-semibold transition ${status === s.id ? 'bg-white text-[#0B0A1A]' : 'text-white/60 hover:text-white'}`}
+                  className={`rounded-lg px-2 py-1.5 text-[11px] font-semibold transition ${status === s.id ? 'bg-white text-[#231914]' : 'text-white/60 hover:text-white'}`}
                 >
                   {s.id === 'done' ? 'Done 🎉' : s.label}
                 </button>
@@ -297,7 +299,7 @@ export default function FocusMode({ task, onClose, onFinish, onDiscard }) {
 
             <div className="mt-6 flex items-center justify-end gap-2">
               <button onClick={() => setConfirmDiscard(true)} className="rounded-full px-4 py-2.5 text-sm font-medium text-white/60 hover:text-white">Discard</button>
-              <button onClick={save} className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-indigo-500 to-fuchsia-500 px-6 py-2.5 text-sm font-semibold shadow-lg shadow-fuchsia-500/30 transition hover:brightness-110">
+              <button onClick={save} className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#FFB68A] to-[#FFB1C8] px-6 py-2.5 text-sm font-semibold text-[#231914] shadow-lg shadow-[#FFB68A]/25 transition hover:brightness-110">
                 <CheckIcon size={15} /> Save to Context
               </button>
             </div>

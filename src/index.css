@@ -55,15 +55,15 @@ body {
 .reflect-in { animation: reflect-in 400ms ease-out; }
 
 .aurora { position: absolute; border-radius: 9999px; filter: blur(90px); opacity: 0.55; will-change: transform; }
-.aurora-1 { width: 26rem; height: 26rem; left: -8rem; top: -10rem; background: #6366F1; animation: drift-1 18s ease-in-out infinite alternate; }
-.aurora-2 { width: 24rem; height: 24rem; right: -9rem; top: 8rem; background: #C026D3; animation: drift-2 22s ease-in-out infinite alternate; }
-.aurora-3 { width: 22rem; height: 22rem; left: 20%; bottom: -12rem; background: #0EA5E9; opacity: 0.4; animation: drift-3 26s ease-in-out infinite alternate; }
+.aurora-1 { width: 26rem; height: 26rem; left: -8rem; top: -10rem; background: #FF9E6B; animation: drift-1 18s ease-in-out infinite alternate; }
+.aurora-2 { width: 24rem; height: 24rem; right: -9rem; top: 8rem; background: #F28BA8; animation: drift-2 22s ease-in-out infinite alternate; }
+.aurora-3 { width: 22rem; height: 22rem; left: 20%; bottom: -12rem; background: #FFC857; opacity: 0.35; animation: drift-3 26s ease-in-out infinite alternate; }
 .aurora.is-running { animation-duration: 9s; opacity: 0.7; }
 @keyframes drift-1 { to { transform: translate(12rem, 8rem) scale(1.15); } }
 @keyframes drift-2 { to { transform: translate(-10rem, 6rem) scale(0.9); } }
 @keyframes drift-3 { to { transform: translate(-6rem, -8rem) scale(1.2); } }
 
-@keyframes breathe { 0%, 100% { filter: drop-shadow(0 0 10px rgba(192, 132, 252, 0.35)); } 50% { filter: drop-shadow(0 0 28px rgba(192, 132, 252, 0.7)); } }
+@keyframes breathe { 0%, 100% { filter: drop-shadow(0 0 10px rgba(255, 182, 138, 0.35)); } 50% { filter: drop-shadow(0 0 28px rgba(255, 182, 138, 0.7)); } }
 .ring-breathe { animation: breathe 4s ease-in-out infinite; }
 
 @media (prefers-reduced-motion: reduce) {
