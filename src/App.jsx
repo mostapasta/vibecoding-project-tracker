@@ -1,27 +1,16 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
+import { STAGES, TEAM, newId } from './lib/constants.js';
+import { useLocalStorage } from './lib/storage.js';
+import { BTN_PRIMARY } from './lib/ui.js';
+import Column from './components/Column.jsx';
+import TaskModal from './components/TaskModal.jsx';
+import { ToastStack, useToasts } from './components/Toast.jsx';
+import { PlusIcon } from './components/Icons.jsx';
 
 /**
- * Vibecoding Project Tracker — starter scaffold.
+ * VibeTrail — Vibecoding Project Tracker.
+ * Built milestone by milestone (see PRD.md §9). Styling follows DESIGN.md.
  *
- * This file is intentionally almost empty. The boilerplate (Vite, React,
- * Tailwind) is configured for you, plus a few shared constants and a
- * localStorage helper. Everything visible on screen, you build.
- *
- * Where to start (build sequence in Phase 3):
- *   - M4  data-model    : render the four columns and the task cards below.
- *   - M5  crud-modal    : add the "+" button modal and the edit-on-click modal.
- *   - M6  tag-style     : feature vs. bug color coding (uses DESIGN.md §2 colors).
- *   - M7  task-owner    : assignee badge (you or an AI teammate) + "Hand off to..." dropdown.
- *   - M8  due-tint      : color cards by due date (uses DESIGN.md §2 due-state colors).
- *   - M9  context       : a curated Context briefing field on the modal.
- *   - M10 copy-prompt   : a "Copy as Prompt Context" button that serializes the task + context.
- *   - M11 project-deliverables : the Anchor Board above the Kanban.
- *   - M12 secret-sauce  : the one open-ended thing that makes your tracker yours.
- *
- * Search the file for `TODO M<n>` to find the right hook for each milestone.
- */
-
-/**
  * @typedef {Object} Task
  * @property {string} id
  * @property {string} title
@@ -33,45 +22,8 @@ import { useState, useEffect } from 'react';
  * @property {string} createdDate      ISO 'YYYY-MM-DD'
  */
 
-// The four columns of the board, in render order.
-// Use these IDs everywhere — do not invent new ones.
-export const STAGES = [
-  { id: 'todo',        label: 'To Do' },
-  { id: 'in-progress', label: 'In Progress' },
-  { id: 'review',      label: 'Review' },
-  { id: 'done',        label: 'Done' },
-];
-
-// Replace these placeholders with your name and your AI teammates from PRD §8 before M4.
-// They become the only valid values for `Task.assignee`.
-export const TEAM = ['Pasta', 'Claude Code', 'Claude'];
-
-/**
- * A tiny localStorage hook — survives reloads, no library needed.
- *
- * Usage:
- *   const [tasks, setTasks] = useLocalStorage('vibetracker.tasks', []);
- */
-export function useLocalStorage(key, initialValue) {
-  const [value, setValue] = useState(() => {
-    try {
-      const raw = window.localStorage.getItem(key);
-      return raw != null ? JSON.parse(raw) : initialValue;
-    } catch {
-      return initialValue;
-    }
-  });
-
-  useEffect(() => {
-    try {
-      window.localStorage.setItem(key, JSON.stringify(value));
-    } catch {
-      /* quota or private-mode error — silently ignore for hackathon */
-    }
-  }, [key, value]);
-
-  return [value, setValue];
-}
+export { STAGES, TEAM };
+export { useLocalStorage } from './lib/storage.js';
 
 // M4 data-model: seed tasks so the board isn't empty on first load.
 /** @type {Task[]} */
@@ -118,79 +70,72 @@ export const SEED_TASKS = [
   },
 ];
 
-const GLASS = 'bg-surface-card/70 backdrop-blur-md border border-white/60 rounded-2xl';
-
-function TaskCard({ task }) {
-  return (
-    <article className={`${GLASS} p-4 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md`}>
-      <h3 className="text-sm font-medium text-ink-primary">{task.title}</h3>
-      {task.description && (
-        <p className="mt-1 line-clamp-2 text-xs text-ink-muted">{task.description}</p>
-      )}
-      <div className="mt-3 flex items-center justify-between text-xs text-ink-muted">
-        <span className="font-medium text-ink-primary">{task.assignee}</span>
-        {task.dueDate && <span className="font-mono">{task.dueDate}</span>}
-      </div>
-    </article>
-  );
-}
-
-function Column({ stage, tasks }) {
-  return (
-    <section className={`${GLASS} flex min-h-[24rem] flex-col p-4`}>
-      <header className="mb-4 flex items-center justify-between">
-        <h2 className="font-heading text-base font-semibold uppercase tracking-wide text-ink-primary">
-          {stage.label}
-        </h2>
-        <span className="text-xs text-ink-muted">{tasks.length}</span>
-      </header>
-      <div className="flex flex-1 flex-col gap-3">
-        {tasks.length === 0 ? (
-          <p className="rounded-2xl border border-dashed border-ink-muted/40 p-4 text-center text-xs text-ink-muted">
-            Nothing here yet. Your next idea goes here.
-          </p>
-        ) : (
-          tasks.map((task) => <TaskCard key={task.id} task={task} />)
-        )}
-      </div>
-    </section>
-  );
-}
-
 export default function App() {
-  const [tasks] = useLocalStorage('vibetracker.tasks', SEED_TASKS);
+  const [tasks, setTasks] = useLocalStorage('vibetracker.tasks', SEED_TASKS);
+  // modal: null = closed, { task: null, status } = create, { task } = edit
+  const [modal, setModal] = useState(null);
+  const { toasts, push } = useToasts();
 
-  // TODO M5 crud-modal:
-  //   const [editing, setEditing] = useState(null);
-  //
-  // TODO M11 project-deliverables:
-  //   const [anchors, setAnchors] = useLocalStorage('vibetracker.anchors', [...]);
+  const openCreate = (status = 'todo') => setModal({ task: null, status });
+  const openEdit = (task) => setModal({ task });
+  const close = () => setModal(null);
+
+  const saveTask = (data) => {
+    if (modal?.task) {
+      setTasks((all) => all.map((t) => (t.id === modal.task.id ? { ...t, ...data } : t)));
+      push('Changes saved.');
+    } else {
+      setTasks((all) => [...all, { ...data, id: newId() }]);
+      push('Task created.');
+    }
+    close();
+  };
+
+  const deleteTask = (id) => {
+    setTasks((all) => all.filter((t) => t.id !== id));
+    push('Task deleted.');
+    close();
+  };
 
   return (
-    <div className="min-h-screen p-6 text-ink-primary">
-      <header className="mb-6 flex items-end justify-between">
+    <div className="mx-auto min-h-screen max-w-[1400px] px-6 py-8 text-ink-primary">
+      <header className="mb-8 flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="font-heading text-2xl font-bold">
+          <h1 className="font-heading text-3xl font-extrabold tracking-tight">
             <span className="bg-gradient-to-r from-brand-primary to-brand-accent bg-clip-text text-transparent">
               VibeTrail
             </span>
           </h1>
-          <p className="text-sm text-ink-muted">Every task, every prompt, from intent to ship.</p>
+          <p className="mt-1 text-sm text-ink-muted">Every task, every prompt, from intent to ship.</p>
         </div>
+        <button onClick={() => openCreate()} className={BTN_PRIMARY}>
+          <PlusIcon size={16} /> New task
+        </button>
       </header>
 
-      {/* TODO M11 project-deliverables: render the Anchor Board above the board. */}
-
-      {/* TODO M5 crud-modal: "+ New task" button and edit-on-click modal. */}
-      <main className="grid grid-cols-4 gap-4">
+      <main className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
         {STAGES.map((stage) => (
           <Column
             key={stage.id}
             stage={stage}
             tasks={tasks.filter((t) => t.status === stage.id)}
+            onOpen={openEdit}
+            onAdd={openCreate}
           />
         ))}
       </main>
+
+      {modal && (
+        <TaskModal
+          key={modal.task?.id ?? 'new'}
+          task={modal.task}
+          defaultStatus={modal.status}
+          onSave={saveTask}
+          onDelete={deleteTask}
+          onClose={close}
+        />
+      )}
+      <ToastStack toasts={toasts} />
     </div>
   );
 }

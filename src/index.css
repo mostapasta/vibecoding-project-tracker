@@ -31,3 +31,12 @@ body::after {
 }
 body::before { background: #A5B4FC; top: -10rem; left: -8rem; }   /* indigo-300 */
 body::after  { background: #F0ABFC; bottom: -12rem; right: -8rem; } /* fuchsia-300 */
+
+/* Motion: short and calm (DESIGN.md §7 — 200 ms fades) */
+@keyframes toast-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes modal-in { from { opacity: 0; transform: translateY(8px) scale(0.98); } to { opacity: 1; transform: none; } }
+.toast-in { animation: toast-in 200ms ease-out; }
+.modal-in { animation: modal-in 200ms ease-out; }
+@media (prefers-reduced-motion: reduce) {
+  .toast-in, .modal-in { animation: none; }
+}
