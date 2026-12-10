@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { STAGES, TEAM, TYPES, todayISO } from '../lib/constants.js';
 import { BTN_DANGER, BTN_GHOST, BTN_PRIMARY, INPUT, LABEL } from '../lib/ui.js';
 import { TrashIcon, XIcon } from './Icons.jsx';
+import TypeBadge, { TYPE_STYLE } from './TypeBadge.jsx';
 
 const emptyDraft = (status = 'todo') => ({
   title: '',
@@ -61,9 +62,12 @@ export default function TaskModal({ task, defaultStatus, onSave, onDelete, onClo
         className="modal-in flex max-h-[90vh] w-full max-w-lg flex-col overflow-hidden rounded-3xl border border-white/70 bg-white/80 shadow-2xl backdrop-blur-xl"
       >
         <header className="flex items-center justify-between px-6 pt-6">
-          <h2 id="task-modal-title" className="font-heading text-xl font-bold text-ink-primary">
-            {isEdit ? 'Edit task' : 'New task'}
-          </h2>
+          <div className="flex items-center gap-3">
+            <h2 id="task-modal-title" className="font-heading text-xl font-bold text-ink-primary">
+              {isEdit ? 'Edit task' : 'New task'}
+            </h2>
+            <TypeBadge type={draft.type} />
+          </div>
           <button type="button" onClick={onClose} aria-label="Close" className="rounded-full p-2 text-ink-muted transition hover:bg-slate-900/5 hover:text-ink-primary">
             <XIcon size={18} />
           </button>
@@ -94,12 +98,17 @@ export default function TaskModal({ task, defaultStatus, onSave, onDelete, onClo
           <fieldset>
             <legend className={LABEL}>Type</legend>
             <div className="grid grid-cols-2 gap-2 rounded-xl bg-slate-900/5 p-1">
-              {TYPES.map((t) => (
-                <label key={t.id} className={`cursor-pointer rounded-lg px-3 py-2 text-center text-sm font-medium transition ${draft.type === t.id ? 'bg-white text-ink-primary shadow-sm' : 'text-ink-muted hover:text-ink-primary'}`}>
-                  <input type="radio" name="type" value={t.id} checked={draft.type === t.id} onChange={set('type')} className="sr-only" />
-                  {t.label}
-                </label>
-              ))}
+              {TYPES.map((t) => {
+                const st = TYPE_STYLE[t.id];
+                const on = draft.type === t.id;
+                return (
+                  <label key={t.id} className={`flex cursor-pointer items-center justify-center gap-2 rounded-lg px-3 py-2 text-sm font-medium transition has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-brand-primary ${on ? `bg-white shadow-sm ${st.text}` : 'text-ink-muted hover:text-ink-primary'}`}>
+                    <input type="radio" name="type" value={t.id} checked={on} onChange={set('type')} className="sr-only" />
+                    <st.Icon size={15} />
+                    {t.label}
+                  </label>
+                );
+              })}
             </div>
           </fieldset>
 
