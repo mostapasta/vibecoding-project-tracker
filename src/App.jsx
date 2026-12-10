@@ -32,53 +32,82 @@ import FocusMode from './components/FocusMode.jsx';
 export { STAGES, TEAM };
 export { useLocalStorage } from './lib/storage.js';
 
-// M4 data-model: seed tasks so the board isn't empty on first load.
+// M13 pitch-ready: a demoable board (~3 tasks per column). Dates are relative to today,
+// so the due-date colors always show every state during the live demo.
+const day = (n) => {
+  const d = new Date();
+  d.setDate(d.getDate() + n);
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+};
+const hoursAgo = (h) => new Date(Date.now() - h * 36e5).toISOString();
+
+const task = (id, title, description, type, status, assignee, due, extra = {}) => ({
+  id,
+  title,
+  description,
+  type,
+  status,
+  assignee,
+  dueDate: day(due),
+  createdDate: day(-6),
+  context: '',
+  contextTool: '',
+  contextUpdatedAt: null,
+  ...extra,
+});
+
 /** @type {Task[]} */
 export const SEED_TASKS = [
-  {
-    id: 'seed-1',
-    title: 'Add / edit / delete task modal',
-    description: 'Build the "+ New task" modal and reuse it for editing a card.',
-    type: 'feature',
-    status: 'todo',
-    assignee: 'Claude Code',
-    dueDate: '2026-12-14',
-    createdDate: '2026-12-10',
-  },
-  {
-    id: 'seed-2',
-    title: 'Kanban board with four columns',
-    description: 'Render To Do, In Progress, Review and Done from STAGES.',
-    type: 'feature',
-    status: 'in-progress',
-    assignee: 'Pasta',
-    dueDate: '2026-12-11',
-    createdDate: '2026-12-09',
-  },
-  {
-    id: 'seed-3',
-    title: 'Fix blurry text on glass cards',
-    description: 'Card titles look soft over the gradient in Safari; check backdrop-blur stacking.',
-    type: 'bug',
-    status: 'review',
-    assignee: 'Claude',
-    dueDate: '2026-12-12',
-    createdDate: '2026-12-08',
-  },
-  {
-    id: 'seed-4',
-    title: 'Design system in tailwind.config.js',
-    description: 'Brand, type and due-date tokens from DESIGN.md.',
-    type: 'feature',
-    status: 'done',
-    assignee: 'Pasta',
-    dueDate: '2026-12-10',
-    createdDate: '2026-12-07',
-  },
+  // To Do
+  task('demo-1', 'Write hero headline and subline', 'One clear sentence on who I am and what I design.', 'feature', 'todo', 'Pasta', 5),
+  task('demo-2', 'Nav overlaps the logo on mobile', 'Below 380px the menu button covers the logo.', 'bug', 'todo', 'Claude Code', 0),
+  task('demo-3', 'Case study page template', 'Reusable sections: problem, process, outcome, reflection.', 'feature', 'todo', 'Claude', 3),
+  // In Progress
+  task('demo-4', 'Animated project grid', 'Portfolio home grid that feels alive but stays fast.', 'feature', 'in-progress', 'Claude Code', 2, {
+    context: `## Background
+The portfolio home needs a project grid that feels alive but stays fast and accessible.
+
+## Constraints
+- React + Tailwind only, no animation libraries
+- Respect prefers-reduced-motion
+- Cards must stay keyboard accessible (Tab + Enter)
+
+## Tried so far
+- ✅ CSS grid + hover lift works well
+- 🔧 Staggered fade-in with JS timeouts is janky in Safari
+
+## Pick up
+Replace the JS stagger with CSS animation-delay per card, then test in Safari.
+`,
+    contextTool: 'Claude',
+    contextUpdatedAt: hoursAgo(2),
+  }),
+  task('demo-5', 'Text looks blurry on cards in Safari', 'Card titles render soft on top of blurred backgrounds.', 'bug', 'in-progress', 'Claude', -1, {
+    context: `## Background
+Card titles look soft in Safari only.
+
+## Tried so far
+- 🧱 backdrop-blur-md on the card: still blurry
+
+## Pick up
+Compare backdrop-blur-sm vs. no blur, and try transform: translateZ(0).
+`,
+    contextTool: 'Cursor',
+    contextUpdatedAt: hoursAgo(5),
+  }),
+  task('demo-6', 'Contact form with validation', 'Name, email, message, with friendly inline errors.', 'feature', 'in-progress', 'Pasta', 4),
+  // Review
+  task('demo-7', 'Responsive type scale', 'Fluid headings from mobile to desktop with clamp().', 'feature', 'review', 'Pasta', 1),
+  task('demo-8', 'Broken links in the footer', 'Mailto and LinkedIn links point to old URLs.', 'bug', 'review', 'Claude Code', 6),
+  task('demo-9', 'SEO meta and Open Graph image', 'Title, description and a share image for LinkedIn.', 'feature', 'review', 'Claude', 2),
+  // Done
+  task('demo-10', 'PRD reviewed', 'Sections 8 and 11 filled in, zero TODOs left.', 'feature', 'done', 'Pasta', -2),
+  task('demo-11', 'Design system tokens', 'Colors, type and due states from DESIGN.md in Tailwind.', 'feature', 'done', 'Pasta', -1),
+  task('demo-12', '404 on the /about route', 'Vercel rewrite was missing for client-side routes.', 'bug', 'done', 'Claude Code', -3),
 ];
 
 export default function App() {
-  const [tasks, setTasks] = useLocalStorage('vibetracker.tasks', SEED_TASKS);
+  const [tasks, setTasks] = useLocalStorage('vibetracker.tasks.v2', SEED_TASKS);
   // modal: null = closed, { task: null, status } = create, { task } = edit
   const [modal, setModal] = useState(null);
   const { toasts, push } = useToasts();

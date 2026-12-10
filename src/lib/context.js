@@ -64,7 +64,8 @@ import { dueInfo, prettyDate } from './due.js';
 export function buildPromptContext(task) {
   const status = STAGES.find((s) => s.id === task.status)?.label ?? task.status;
   const due = task.dueDate ? `${prettyDate(task.dueDate)} (${dueInfo(task)?.label})` : 'No due date';
-  const ctx = hasRealContext(task) ? task.context.trim() : '_No context written yet._';
+  // Context headings become sub-headings so the briefing keeps a clean outline.
+  const ctx = hasRealContext(task) ? task.context.trim().replace(/^##\s/gm, '### ') : '_No context written yet._';
   const meta = [
     task.contextTool && `last used with ${task.contextTool}`,
     task.contextUpdatedAt && `updated ${timeAgo(task.contextUpdatedAt)}`,
