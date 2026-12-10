@@ -1,6 +1,7 @@
 // Segmented semicircle gauge (sidebar "Overall progress").
 const N = 15;
-const PALETTE = ['#F2AAD4', '#F2AAD4', '#F2AAD4', '#F2AAD4', '#B9D3F5', '#B9D3F5', '#B9D3F5', '#B9D3F5', '#D6CCF5', '#D6CCF5', '#D6CCF5', '#F3DC7E', '#F3DC7E', '#F3DC7E', '#F3DC7E'];
+// Material 3 tone 80: pink → purple → blue → green → yellow
+const PALETTE = ['#FFB1C8', '#FFB1C8', '#FFB1C8', '#D0BCFF', '#D0BCFF', '#D0BCFF', '#AAC7FF', '#AAC7FF', '#AAC7FF', '#9DD5AB', '#9DD5AB', '#9DD5AB', '#FFD966', '#FFD966', '#FFD966'];
 
 const mood = (p) =>
   p >= 100 ? 'All shipped 🎉' : p >= 75 ? 'Near complete' : p >= 50 ? 'Over halfway' : p >= 25 ? 'Picking up speed' : 'Just getting started';

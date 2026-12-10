@@ -12,7 +12,7 @@
 → *Point at the board, the "Who's driving" rings and the Overall progress gauge.*
 
 ## 3. Live demo (45 s)
-1. **Board at a glance:** "Blue is a feature, pink is a bug. The outline tells me what's urgent: amber is due today, red is overdue, and done fades out."
+1. **Board at a glance:** "Each task has its own color; the black ✦ label is a feature, the red one is a bug. The outline tells me what's urgent: amber is due today, red is overdue, and done fades out."
 2. **Hand off:** open the ⇄ on *Nav overlaps the logo* → hand it to **Claude**. "Reassigned, confirmed, and the rings update."
 3. **Context + Copy Context:** open *Animated project grid* → show Background / Constraints / Tried so far / Pick up → **Copy Context** → paste into Claude. "One click and the AI has the whole briefing, including what already failed."
 4. **Secret sauce: Vibe Focus:** click ◎ on *Animated project grid* → **Start focus**. "The board steps back, there's a timer, and it shows my next step." → **I'm done** → pick 🔧 *Partly*, type one line → **Save to Context**. "Every session is written into the task's context, so my **next prompt starts smarter**."
@@ -27,4 +27,4 @@
 ### Demo checklist
 - [ ] `npm run dev` running, browser zoom 90–100 %, other tabs closed
 - [ ] Claude open in a second tab for the paste
-- [ ] Fresh board? In DevTools → Application → Local Storage, delete `vibetracker.tasks.v2` and reload
+- [ ] Fresh board? In DevTools → Application → Local Storage, delete `vibetracker.tasks.v4` and reload

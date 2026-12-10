@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { STAGES, TEAM, newId } from './lib/constants.js';
+import { CARD_COLORS, STAGES, TEAM, newId } from './lib/constants.js';
 import { appendTried, buildPromptContext, copyText } from './lib/context.js';
 import { useLocalStorage } from './lib/storage.js';
 import { BTN_PRIMARY } from './lib/ui.js';
@@ -32,7 +32,7 @@ import FocusMode from './components/FocusMode.jsx';
 export { STAGES, TEAM };
 export { useLocalStorage } from './lib/storage.js';
 
-// M13 pitch-ready: a demoable board (~3 tasks per column). Dates are relative to today,
+// M13 pitch-ready: a calm demo board (2 · 2 · 1 · 2 tasks). Dates are relative to today,
 // so the due-date colors always show every state during the live demo.
 const day = (n) => {
   const d = new Date();
@@ -59,11 +59,11 @@ const task = (id, title, description, type, status, assignee, due, extra = {}) =
 /** @type {Task[]} */
 export const SEED_TASKS = [
   // To Do
-  task('demo-1', 'Write hero headline and subline', 'One clear sentence on who I am and what I design.', 'feature', 'todo', 'Pasta', 5),
-  task('demo-2', 'Nav overlaps the logo on mobile', 'Below 380px the menu button covers the logo.', 'bug', 'todo', 'Claude Code', 0),
-  task('demo-3', 'Case study page template', 'Reusable sections: problem, process, outcome, reflection.', 'feature', 'todo', 'Claude', 3),
+  task('demo-1', 'Write hero headline and subline', 'One clear sentence on who I am and what I design.', 'feature', 'todo', 'Pasta', 5, { color: 'yellow' }),
+  task('demo-2', 'Nav overlaps the logo on mobile', 'Below 380px the menu button covers the logo.', 'bug', 'todo', 'Claude Code', 0, { color: 'pink' }),
   // In Progress
   task('demo-4', 'Animated project grid', 'Portfolio home grid that feels alive but stays fast.', 'feature', 'in-progress', 'Claude Code', 2, {
+    color: 'blue',
     context: `## Background
 The portfolio home needs a project grid that feels alive but stays fast and accessible.
 
@@ -83,6 +83,7 @@ Replace the JS stagger with CSS animation-delay per card, then test in Safari.
     contextUpdatedAt: hoursAgo(2),
   }),
   task('demo-5', 'Text looks blurry on cards in Safari', 'Card titles render soft on top of blurred backgrounds.', 'bug', 'in-progress', 'Claude', -1, {
+    color: 'purple',
     context: `## Background
 Card titles look soft in Safari only.
 
@@ -95,19 +96,15 @@ Compare backdrop-blur-sm vs. no blur, and try transform: translateZ(0).
     contextTool: 'Cursor',
     contextUpdatedAt: hoursAgo(5),
   }),
-  task('demo-6', 'Contact form with validation', 'Name, email, message, with friendly inline errors.', 'feature', 'in-progress', 'Pasta', 4),
   // Review
-  task('demo-7', 'Responsive type scale', 'Fluid headings from mobile to desktop with clamp().', 'feature', 'review', 'Pasta', 1),
-  task('demo-8', 'Broken links in the footer', 'Mailto and LinkedIn links point to old URLs.', 'bug', 'review', 'Claude Code', 6),
-  task('demo-9', 'SEO meta and Open Graph image', 'Title, description and a share image for LinkedIn.', 'feature', 'review', 'Claude', 2),
+  task('demo-7', 'Responsive type scale', 'Fluid headings from mobile to desktop with clamp().', 'feature', 'review', 'Pasta', 1, { color: 'green' }),
   // Done
-  task('demo-10', 'PRD reviewed', 'Sections 8 and 11 filled in, zero TODOs left.', 'feature', 'done', 'Pasta', -2),
-  task('demo-11', 'Design system tokens', 'Colors, type and due states from DESIGN.md in Tailwind.', 'feature', 'done', 'Pasta', -1),
-  task('demo-12', '404 on the /about route', 'Vercel rewrite was missing for client-side routes.', 'bug', 'done', 'Claude Code', -3),
+  task('demo-10', 'PRD reviewed', 'Sections 8 and 11 filled in, zero TODOs left.', 'feature', 'done', 'Pasta', -2, { color: 'yellow' }),
+  task('demo-12', '404 on the /about route', 'Vercel rewrite was missing for client-side routes.', 'bug', 'done', 'Claude Code', -3, { color: 'blue' }),
 ];
 
 export default function App() {
-  const [tasks, setTasks] = useLocalStorage('vibetracker.tasks.v2', SEED_TASKS);
+  const [tasks, setTasks] = useLocalStorage('vibetracker.tasks.v4', SEED_TASKS);
   // modal: null = closed, { task: null, status } = create, { task } = edit
   const [modal, setModal] = useState(null);
   const { toasts, push } = useToasts();
@@ -234,18 +231,19 @@ export default function App() {
   const greeting = hour < 12 ? 'Good morning' : hour < 18 ? 'Good afternoon' : 'Good evening';
 
   return (
-    <div className="mx-auto min-h-screen max-w-[1600px] px-5 py-8 text-ink-primary lg:px-8">
-      <header className="mb-8 flex flex-wrap items-center justify-between gap-6">
+    <div className="mx-auto min-h-screen max-w-[1680px] px-6 py-10 text-ink-primary lg:px-12">
+      <header className="mb-12 flex flex-wrap items-end justify-between gap-6">
         <div>
-          <p className="mb-2 inline-flex items-center gap-2 rounded-full bg-ink-primary px-3 py-1 text-xs font-semibold text-white">
-            VibeTrail <span className="font-normal text-white/60">· every task, every prompt, from intent to ship</span>
+          <p className="mb-3 flex items-center gap-2 text-sm font-semibold text-ink-primary">
+            <span className="h-2 w-2 rounded-full bg-ink-primary" /> VibeTrail
+            <span className="font-normal text-ink-muted">· every task, every prompt, from intent to ship</span>
           </p>
-          <h1 className="font-heading text-4xl font-semibold tracking-tight sm:text-5xl">
+          <h1 className="font-heading text-4xl font-semibold tracking-tight lg:text-[44px]">
             {greeting}, Pasta <span className="wave inline-block origin-[70%_70%]">👋</span>
           </h1>
         </div>
-        <button onClick={() => openCreate()} className={`${BTN_PRIMARY} py-2 pl-2 pr-5 text-base`}>
-          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-ink-primary">
+        <button onClick={() => openCreate()} className={`${BTN_PRIMARY} py-2 pl-2 pr-5`}>
+          <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white text-ink-primary">
             <PlusIcon size={18} />
           </span>
           New task
@@ -253,11 +251,11 @@ export default function App() {
         </button>
       </header>
 
-      <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_320px]">
+      <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_300px] xl:gap-12">
         <div className="min-w-0">
           <AnchorBoard anchors={anchors} onChange={setAnchors} />
 
-          <main className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-4">
+          <main className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-4">
             {STAGES.map((stage) => (
               <Column
                 key={stage.id}
@@ -276,9 +274,9 @@ export default function App() {
           </main>
         </div>
 
-        <aside className="flex flex-col gap-5 lg:sticky lg:top-6 lg:self-start">
+        <aside className="flex flex-col gap-6 lg:sticky lg:top-8 lg:self-start">
           <section className={`${PANEL} p-6`} aria-labelledby="progress-title">
-            <h2 id="progress-title" className="font-heading text-lg font-semibold">Overall progress</h2>
+            <h2 id="progress-title" className="font-heading text-[15px] font-semibold">Overall progress</h2>
             <div className="mt-4">
               <ProgressGauge percent={percent} />
             </div>
@@ -289,8 +287,8 @@ export default function App() {
 
           <section className={`${PANEL} p-6`} aria-labelledby="team-title">
             <div className="mb-5 flex items-center justify-between">
-              <h2 id="team-title" className="font-heading text-lg font-semibold">Who's driving</h2>
-              <span className="text-xs font-medium text-deep-sky">% shipped</span>
+              <h2 id="team-title" className="font-heading text-[15px] font-semibold">Who's driving</h2>
+              <span className="text-xs font-medium text-ink-muted">% shipped</span>
             </div>
             <TeamStrip tasks={tasks} />
             <div className="mt-6 border-t border-surface-sand pt-5">
@@ -306,6 +304,7 @@ export default function App() {
           key={modal.task?.id ?? 'new'}
           task={modal.task}
           defaultStatus={modal.status}
+          defaultColor={CARD_COLORS[tasks.length % CARD_COLORS.length].id}
           onSave={saveTask}
           onDelete={deleteTask}
           onClose={close}

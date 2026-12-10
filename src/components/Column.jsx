@@ -19,22 +19,22 @@ export default function Column({ stage, tasks, onOpen, onAdd, onHandoff, onCopy,
         const id = e.dataTransfer.getData('text/plain');
         if (id) onMove(id, stage.id, { x: e.clientX, y: e.clientY });
       }}
-      className={`flex min-h-[28rem] flex-col rounded-[32px] p-2 transition duration-200 ${over ? 'bg-ink-primary/[0.04] outline-dashed outline-2 outline-ink-primary/20' : ''}`}
+      className={`flex min-h-[28rem] flex-col rounded-[28px] p-1 transition duration-200 ${over ? 'bg-ink-primary/[0.04] outline-dashed outline-2 outline-ink-primary/20' : ''}`}
     >
-      <header className="mb-3 flex items-center justify-center gap-2 px-1 pt-1">
-        <h2 id={`col-${stage.id}`} className="font-heading text-lg font-medium text-ink-muted">{stage.label}</h2>
-        <span className="rounded-full bg-surface-sand px-2 py-0.5 text-[11px] font-semibold text-ink-primary">{tasks.length}</span>
+      <header className="mb-4 flex items-center gap-2 px-2">
+        <h2 id={`col-${stage.id}`} className="font-heading text-[15px] font-semibold text-ink-primary">{stage.label}</h2>
+        <span className="text-sm font-medium text-ink-muted">{tasks.length}</span>
         <button
           onClick={() => onAdd(stage.id)}
           aria-label={`Add task to ${stage.label}`}
-          className="ml-1 rounded-full p-1.5 text-ink-muted transition hover:bg-ink-primary hover:text-white"
+          className="ml-auto rounded-full p-1.5 text-ink-muted transition hover:bg-ink-primary hover:text-white"
         >
           <PlusIcon size={14} />
         </button>
       </header>
-      <div className="flex flex-1 flex-col gap-3">
+      <div className="flex flex-1 flex-col gap-4">
         {tasks.length === 0 && !over ? (
-          <p className="rounded-[28px] border-2 border-dashed border-ink-primary/10 p-6 text-center text-xs text-ink-muted">
+          <p className="rounded-3xl border border-dashed border-ink-primary/15 p-6 text-center text-xs text-ink-muted">
             Nothing here yet. Your next idea goes here.
           </p>
         ) : (

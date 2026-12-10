@@ -5,16 +5,14 @@ export const TYPE_STYLE = {
   feature: {
     label: 'Feature',
     Icon: SparkIcon,
-    text: 'text-type-feature',
-    fill: 'bg-pastel-sky',
-    pill: 'bg-deep-sky text-white',
+    text: 'text-ink-primary',
+    pill: 'bg-ink-primary text-white',
   },
   bug: {
     label: 'Bug',
     Icon: BugIcon,
-    text: 'text-type-bug',
-    fill: 'bg-pastel-pink',
-    pill: 'bg-deep-pink text-white',
+    text: 'text-[#BA1A1A]', // Material 3 error · tone 40
+    pill: 'bg-[#BA1A1A] text-white',
   },
 };
 

@@ -1,8 +1,9 @@
 // Teammate identity (M7 task-owner). Each teammate gets a stable color.
 export const MEMBER_STYLE = {
-  Pasta: { initials: 'P', bg: 'bg-deep-sky', stroke: '#2F5EB8', track: '#DCE7F8', role: 'Human' },
-  'Claude Code': { initials: 'CC', bg: 'bg-deep-pink', stroke: '#C2417F', track: '#F8DDEB', role: 'AI teammate' },
-  Claude: { initials: 'C', bg: 'bg-deep-lilac', stroke: '#6A4FC0', track: '#E6E0F8', role: 'AI teammate' },
+  // Material 3 tone 40 accents with tone 90 tracks
+  Pasta: { initials: 'P', bg: 'bg-[#415F91]', stroke: '#415F91', track: '#D6E3FF', role: 'Human' },
+  'Claude Code': { initials: 'CC', bg: 'bg-[#8E4957]', stroke: '#8E4957', track: '#FFD9E2', role: 'AI teammate' },
+  Claude: { initials: 'C', bg: 'bg-[#2E6A44]', stroke: '#2E6A44', track: '#CDEED4', role: 'AI teammate' },
 };
 
 const fallback = (name = '?') => ({

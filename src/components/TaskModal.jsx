@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { STAGES, TEAM, TYPES, todayISO } from '../lib/constants.js';
+import { CARD_COLORS, STAGES, TEAM, TYPES, todayISO } from '../lib/constants.js';
 import { BTN_DANGER, BTN_GHOST, BTN_PRIMARY, INPUT, LABEL } from '../lib/ui.js';
 import { TrashIcon, XIcon } from './Icons.jsx';
 import TypeBadge, { TYPE_STYLE } from './TypeBadge.jsx';
@@ -7,7 +7,8 @@ import DueChip from './DueChip.jsx';
 import ContextField from './ContextField.jsx';
 import { CONTEXT_TEMPLATE } from '../lib/context.js';
 
-const emptyDraft = (status = 'todo') => ({
+const emptyDraft = (status = 'todo', color = 'yellow') => ({
+  color,
   title: '',
   description: '',
   type: 'feature',
@@ -23,10 +24,10 @@ const emptyDraft = (status = 'todo') => ({
  * One modal for both "create" and "edit".
  * task === null  -> create mode
  */
-export default function TaskModal({ task, defaultStatus, onSave, onDelete, onClose, onCopy }) {
+export default function TaskModal({ task, defaultStatus, defaultColor, onSave, onDelete, onClose, onCopy }) {
   const isEdit = Boolean(task);
   const [draft, setDraft] = useState(() =>
-    task ? { ...task, context: task.context || CONTEXT_TEMPLATE } : emptyDraft(defaultStatus)
+    task ? { ...task, context: task.context || CONTEXT_TEMPLATE } : emptyDraft(defaultStatus, defaultColor)
   );
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [touched, setTouched] = useState(false);
@@ -115,6 +116,21 @@ export default function TaskModal({ task, defaultStatus, onSave, onDelete, onClo
                     <input type="radio" name="type" value={t.id} checked={on} onChange={set('type')} className="sr-only" />
                     <st.Icon size={15} />
                     {t.label}
+                  </label>
+                );
+              })}
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend className={LABEL}>Card color</legend>
+            <div className="flex gap-2.5">
+              {CARD_COLORS.map((c) => {
+                const on = (draft.color || '') === c.id;
+                return (
+                  <label key={c.id} title={c.label} className={`relative h-9 w-9 cursor-pointer rounded-full transition has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ink-primary ${on ? 'ring-2 ring-ink-primary ring-offset-2' : 'ring-1 ring-ink-primary/10 hover:scale-110'}`} style={{ background: c.hex }}>
+                    <input type="radio" name="color" value={c.id} checked={on} onChange={set('color')} className="sr-only" />
+                    <span className="sr-only">{c.label}</span>
                   </label>
                 );
               })}

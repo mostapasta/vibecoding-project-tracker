@@ -43,8 +43,8 @@ These are the colors the build milestones will reference. Once chosen, paste the
 
 | Token | Hex | When used |
 |---|---|---|
-| `type-feature` | `#B9D3F5 fill · #2F5EB8 pill` | Cards tagged `feature` (accent stripe + icon) |
-| `type-bug` | `#F2AAD4 fill · #B4407F pill` | Cards tagged `bug` (accent stripe + icon) |
+| `type-feature` | `#1C1B17 label + ✦ icon` | Cards tagged `feature` (accent stripe + icon) |
+| `type-bug` | `#BA1A1A label + bug icon (Material 3 error 40)` | Cards tagged `bug` (accent stripe + icon) |
 
 ### Due-date states (M8 `due-tint`)
 
@@ -75,7 +75,7 @@ Suggested sizes (override only if the design demands it):
 
 One short sentence per element. These set the tone for the build phase. The modal and the anchor board should both feel like they came from this doc, whichever AI teammate generated them.
 
-- **Cards:** Solid pastel blocks (light blue = feature, pink = bug), rounded-[28px], dark ink text for contrast, type pill top-left, owner avatars bottom-left; lift with a soft shadow on hover.
+- **Cards:** Solid pastel blocks in 5 Material 3 tone-90 colors the user picks (yellow #FFE7A1, green #CDEED4, blue #D6E3FF, pink #FFD9E2, purple #EADDFF); feature vs. bug shown by the label (black ✦ vs. red bug), rounded-[28px], dark ink text for contrast, type pill top-left, owner avatars bottom-left; lift with a soft shadow on hover.
 - **Buttons:** Primary is a solid black pill with a white circular icon; secondary is a sand pill; small actions are white/60 round buttons.
 - **Modal:** Centered, max-w-4xl, rounded-[32px] cream-white panel over a warm 40% backdrop; fields left, Context right.
 - **Empty states:** Dashed border, muted text, always encouraging, never sad.

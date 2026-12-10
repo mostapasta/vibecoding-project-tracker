@@ -34,18 +34,10 @@ export function dueInfo(task, now = Date.now()) {
 
 // Tailwind classes per state (DESIGN.md §2 due-* tokens).
 export const DUE_STYLE = {
-  safe: { chip: 'bg-white/65 text-ink-primary', dot: 'bg-due-safe', card: '' },
-  warning: {
-    chip: 'bg-due-warning text-ink-primary',
-    dot: 'bg-ink-primary animate-pulse',
-    card: 'ring-[3px] ring-due-warning ring-offset-4 ring-offset-surface-page',
-  },
-  overdue: {
-    chip: 'bg-due-overdue text-white',
-    dot: 'bg-white',
-    card: 'ring-[3px] ring-due-overdue ring-offset-4 ring-offset-surface-page',
-  },
-  neutral: { chip: 'bg-white/60 text-ink-muted', dot: 'bg-due-neutral', card: 'grayscale-[85%] opacity-70' },
+  safe: { chip: 'text-ink-primary/60', dot: 'bg-due-safe', card: '' },
+  warning: { chip: 'bg-due-warning/90 text-ink-primary', dot: 'bg-ink-primary animate-pulse', card: 'ring-2 ring-due-warning ring-offset-2 ring-offset-surface-page' },
+  overdue: { chip: 'bg-due-overdue text-white', dot: 'bg-white', card: 'ring-2 ring-due-overdue ring-offset-2 ring-offset-surface-page' },
+  neutral: { chip: 'text-ink-primary/50', dot: 'bg-due-neutral', card: 'grayscale opacity-60' },
 };
 
 const fmt = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short' });
