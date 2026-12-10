@@ -1,6 +1,6 @@
 # Vibecoding Project Tracker — Design
 
-**Status:** Hackathon starter design doc · fill in the **`<TODO>`** sections before you tag `design-done`.
+**Status:** Completed by Pasta (mostapasta) for the hackathon.
 
 **Why this file exists.** This tracker is your tool. It should look like *your* tool — not a generic Kanban with default Tailwind blue. Twenty minutes of design decisions here will be visible on every screen for as long as you use this tracker.
 
@@ -12,17 +12,17 @@
 
 One sentence that captures the feeling the tracker should leave you with.
 
-`<TODO>`
+Minimal, modern and airy: frosted-glass cards floating over a soft, blurred pastel gradient, with color used only when it means something.
 
 Two or three references that capture the vibe (links to dribbble shots, screenshots of apps you admire, Pinterest boards — anything visual):
 
-- `<TODO>`
-- `<TODO>`
-- `<TODO>`
+- Apple visionOS / macOS Sonoma: frosted glass panels with backdrop blur over soft color
+- Linear (linear.app): restraint, crisp type, colour only as signal
+- Raycast: modern glass UI, clean spacing, one strong accent
 
 Anti-references — what we are explicitly **not** trying to look like:
 
-- `<TODO>`
+- Default Tailwind-blue admin dashboards, loud neon gradients, heavy drop shadows, cluttered cards.
 
 ## 2. Color palette
 
@@ -32,36 +32,36 @@ These are the colors the build milestones will reference. Once chosen, paste the
 
 | Token | Hex | Where it shows up |
 |---|---|---|
-| `brand-primary` | `<TODO>` | Header, "+" button, focus rings |
-| `brand-accent` | `<TODO>` | Highlights, hover states, links |
-| `surface-page` | `<TODO>` | Page background |
-| `surface-card` | `<TODO>` | Card background |
-| `text-primary` | `<TODO>` | Body text |
-| `text-muted` | `<TODO>` | Captions, dates, counts |
+| `brand-primary` | `#6366F1` | Header, "+" button, focus rings |
+| `brand-accent` | `#A855F7` | Highlights, hover states, links |
+| `surface-page` | `#EEF2FF → #FAE8FF → #E0F2FE (gradient)` | Page background |
+| `surface-card` | `#FFFFFF at 70% + backdrop-blur` | Card background |
+| `text-primary` | `#0F172A` | Body text |
+| `text-muted` | `#64748B` | Captions, dates, counts |
 
 ### Task type (M6 `tag-style`)
 
 | Token | Hex | When used |
 |---|---|---|
-| `type-feature` | `<TODO>` | Cards tagged `feature` (accent stripe + icon) |
-| `type-bug` | `<TODO>` | Cards tagged `bug` (accent stripe + icon) |
+| `type-feature` | `#10B981` | Cards tagged `feature` (accent stripe + icon) |
+| `type-bug` | `#F43F5E` | Cards tagged `bug` (accent stripe + icon) |
 
 ### Due-date states (M8 `due-tint`)
 
 | Token | Hex | When used |
 |---|---|---|
-| `due-safe` | `<TODO>` | More than 2 days out |
-| `due-warning` | `<TODO>` | Less than 24 hours |
-| `due-overdue` | `<TODO>` | Past due |
-| `due-neutral` | `<TODO>` | Done (overrides date) |
+| `due-safe` | `#22C55E` | More than 2 days out |
+| `due-warning` | `#F59E0B` | Less than 24 hours |
+| `due-overdue` | `#EF4444` | Past due |
+| `due-neutral` | `#94A3B8` | Done (overrides date) |
 
 ## 3. Typography
 
 | Role | Font | Why |
 |---|---|---|
-| Heading | `<TODO>` | `<TODO one sentence>` |
-| Body | `<TODO>` | `<TODO one sentence>` |
-| Monospace (tags, badges, code) | `<TODO>` | `<TODO one sentence>` |
+| Heading | Plus Jakarta Sans | Modern, friendly geometric sans that looks premium on glass surfaces. |
+| Body | Inter | Highly legible at 12–14 px, which is where most card text lives. |
+| Monospace (tags, badges, code) | JetBrains Mono | Clear for prompts and context blocks; signals "this is for the AI". |
 
 Suggested sizes (override only if the design demands it):
 
@@ -75,11 +75,11 @@ Suggested sizes (override only if the design demands it):
 
 One short sentence per element. These set the tone for the build phase. The modal and the anchor board should both feel like they came from this doc, whichever AI teammate generated them.
 
-- **Cards:** `<TODO>` (e.g. "Light, almost weightless; the only weight is from a 1px border, no shadow except on hover.")
-- **Buttons:** `<TODO>` (e.g. "Solid fill, no gradient, generous padding, rounded-md.")
-- **Modal:** `<TODO>` (e.g. "Centered, max-width-md, slate-900 backdrop at 50% opacity.")
-- **Empty states:** `<TODO>` (e.g. "Dashed border, muted text, never sad.")
-- **Drag affordance (if used):** `<TODO>` (e.g. "None — we use a status dropdown.")
+- **Cards:** Frosted glass (white/70, backdrop-blur-md), 1px white/60 border, rounded-2xl, a small type-colour pill; lift slightly with a soft shadow on hover.
+- **Buttons:** Primary is a subtle brand-primary → brand-accent gradient with white text, rounded-full and generous padding; secondary is a glass ghost button.
+- **Modal:** Centered, max-w-lg, rounded-3xl frosted glass (white/80, backdrop-blur-xl) over a slate-900/30 blurred backdrop; fields stacked with clear labels.
+- **Empty states:** Dashed border, muted text, always encouraging, never sad.
+- **Drag affordance (if used):** Status dropdown first; if drag is added as secret sauce, the card lifts with a shadow and the target column gets a brand-accent outline.
 
 ## 5. Voice / microcopy
 
@@ -87,18 +87,18 @@ Three lines of microcopy that capture the tone of the product. Keep it short —
 
 | Where | Text |
 |---|---|
-| "+" button label | `<TODO>` (e.g. "+ Task" or "Add task" or "New") |
-| Empty column placeholder | `<TODO>` (e.g. "Nothing here yet — keep going.") |
-| Toast after "Copy as Prompt Context" | `<TODO>` (e.g. "Copied. Now paste it into the AI.") |
-| Confirm-delete message | `<TODO>` (e.g. "Delete this task? You can't undo.") |
-| Handoff toast (M7 `task-owner`) | `<TODO>` (e.g. "Handed off to {name}. They've got it.") |
+| "+" button label | + New task |
+| Empty column placeholder | Nothing here yet. Your next idea goes here. |
+| Toast after "Copy as Prompt Context" | Context copied. Paste it into your AI and keep vibing. |
+| Confirm-delete message | Delete this task? This can't be undone. |
+| Handoff toast (M7 `task-owner`) | Handed off to {name}. They've got it. |
 
 ## 6. Logo / wordmark
 
 The tracker probably doesn't need a logo, but it does need a name and a wordmark style.
 
-- **Product name:** `<TODO>` (match PRD §11 project identity)
-- **Wordmark style:** `<TODO>` (e.g. "Just the name in the heading font, brand-primary color, no icon.")
+- **Product name:** VibeTrail
+- **Wordmark style:** "VibeTrail" in Plus Jakarta Sans bold with a brand-primary → brand-accent gradient text fill. No icon.
 
 ## 7. Out of scope (this hackathon)
 
