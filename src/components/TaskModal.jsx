@@ -3,6 +3,7 @@ import { STAGES, TEAM, TYPES, todayISO } from '../lib/constants.js';
 import { BTN_DANGER, BTN_GHOST, BTN_PRIMARY, INPUT, LABEL } from '../lib/ui.js';
 import { TrashIcon, XIcon } from './Icons.jsx';
 import TypeBadge, { TYPE_STYLE } from './TypeBadge.jsx';
+import DueChip from './DueChip.jsx';
 
 const emptyDraft = (status = 'todo') => ({
   title: '',
@@ -129,7 +130,10 @@ export default function TaskModal({ task, defaultStatus, onSave, onDelete, onClo
 
           <div>
             <label htmlFor="f-due" className={LABEL}>Due date</label>
-            <input id="f-due" type="date" value={draft.dueDate || ''} onChange={set('dueDate')} className={INPUT} />
+            <div className="flex items-center gap-3">
+              <input id="f-due" type="date" value={draft.dueDate || ''} onChange={set('dueDate')} className={`${INPUT} max-w-[12rem]`} />
+              <DueChip task={draft} />
+            </div>
           </div>
         </div>
 

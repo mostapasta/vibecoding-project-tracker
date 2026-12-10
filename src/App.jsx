@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { STAGES, TEAM, newId } from './lib/constants.js';
 import { useLocalStorage } from './lib/storage.js';
 import { BTN_PRIMARY } from './lib/ui.js';
@@ -78,6 +78,13 @@ export default function App() {
   const { toasts, push } = useToasts();
   const [highlightId, setHighlightId] = useState(null);
 
+  // M8 due-tint: a ticking clock so card colors update by themselves.
+  const [now, setNow] = useState(Date.now());
+  useEffect(() => {
+    const id = setInterval(() => setNow(Date.now()), 60_000);
+    return () => clearInterval(id);
+  }, []);
+
   const openCreate = (status = 'todo') => setModal({ task: null, status });
   const openEdit = (task) => setModal({ task });
   const close = () => setModal(null);
@@ -135,6 +142,7 @@ export default function App() {
             onAdd={openCreate}
             onHandoff={handoff}
             highlightId={highlightId}
+            now={now}
           />
         ))}
       </main>
