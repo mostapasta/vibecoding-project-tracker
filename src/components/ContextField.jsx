@@ -1,9 +1,10 @@
 import { useState } from 'react';
 import { AI_TOOLS, renderMarkdown, timeAgo } from '../lib/context.js';
 import { INPUT, LABEL } from '../lib/ui.js';
+import CopyButton from './CopyButton.jsx';
 
 /** M9: Markdown context briefing + AI tool + "last updated" hint. */
-export default function ContextField({ draft, onChange }) {
+export default function ContextField({ draft, onChange, onCopy }) {
   const [tab, setTab] = useState('write');
   const updated = timeAgo(draft.contextUpdatedAt);
 
@@ -61,6 +62,7 @@ export default function ContextField({ draft, onChange }) {
           <option value="">Not set</option>
           {AI_TOOLS.map((t) => <option key={t} value={t}>{t}</option>)}
         </select>
+        <CopyButton size="md" className="ml-auto" onCopy={onCopy} />
       </div>
     </section>
   );

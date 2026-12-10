@@ -23,7 +23,7 @@ const emptyDraft = (status = 'todo') => ({
  * One modal for both "create" and "edit".
  * task === null  -> create mode
  */
-export default function TaskModal({ task, defaultStatus, onSave, onDelete, onClose }) {
+export default function TaskModal({ task, defaultStatus, onSave, onDelete, onClose, onCopy }) {
   const isEdit = Boolean(task);
   const [draft, setDraft] = useState(() =>
     task ? { ...task, context: task.context || CONTEXT_TEMPLATE } : emptyDraft(defaultStatus)
@@ -145,7 +145,11 @@ export default function TaskModal({ task, defaultStatus, onSave, onDelete, onClo
           </div>
           </div>
 
-          <ContextField draft={draft} onChange={(patch) => setDraft((d) => ({ ...d, ...patch }))} />
+          <ContextField
+            draft={draft}
+            onChange={(patch) => setDraft((d) => ({ ...d, ...patch }))}
+            onCopy={() => onCopy({ ...draft, title: draft.title.trim() || 'Untitled task' })}
+          />
         </div>
 
         <footer className="flex items-center justify-between gap-3 border-t border-slate-900/5 bg-white/40 px-6 py-4">

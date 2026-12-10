@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { STAGES, TEAM, newId } from './lib/constants.js';
+import { buildPromptContext, copyText } from './lib/context.js';
 import { useLocalStorage } from './lib/storage.js';
 import { BTN_PRIMARY } from './lib/ui.js';
 import Column from './components/Column.jsx';
@@ -106,6 +107,13 @@ export default function App() {
     close();
   };
 
+  // M10 copy-context: one click -> clean Markdown briefing on the clipboard.
+  const copyContext = async (task) => {
+    const ok = await copyText(buildPromptContext(task));
+    push(ok ? 'Context copied. Paste it into your AI and keep vibing.' : "Couldn't copy. Try again.");
+    return ok;
+  };
+
   // M7 task-owner: reassign and acknowledge visually (toast + card flash).
   const handoff = (task, name) => {
     setTasks((all) => all.map((t) => (t.id === task.id ? { ...t, assignee: name } : t)));
@@ -141,6 +149,7 @@ export default function App() {
             onOpen={openEdit}
             onAdd={openCreate}
             onHandoff={handoff}
+            onCopy={copyContext}
             highlightId={highlightId}
             now={now}
           />
@@ -155,6 +164,7 @@ export default function App() {
           onSave={saveTask}
           onDelete={deleteTask}
           onClose={close}
+          onCopy={copyContext}
         />
       )}
       <ToastStack toasts={toasts} />

@@ -5,8 +5,9 @@ import { TEAM } from '../lib/constants.js';
 import { DUE_STYLE, dueInfo } from '../lib/due.js';
 import DueChip from './DueChip.jsx';
 import { hasRealContext } from '../lib/context.js';
+import CopyButton from './CopyButton.jsx';
 
-export default function TaskCard({ task, onOpen, onHandoff, highlighted, now }) {
+export default function TaskCard({ task, onOpen, onHandoff, onCopy, highlighted, now }) {
   const open = () => onOpen(task);
   const type = TYPE_STYLE[task.type] ?? TYPE_STYLE.feature;
   const due = dueInfo(task, now);
@@ -38,6 +39,9 @@ export default function TaskCard({ task, onOpen, onHandoff, highlighted, now }) 
           )}
         </div>
       )}
+      <div className="mt-3">
+        <CopyButton onCopy={() => onCopy(task)} />
+      </div>
       <div className="mt-3 flex items-center justify-between gap-2 border-t border-slate-900/5 pt-3">
         <span className="flex min-w-0 items-center gap-2 text-xs font-medium text-ink-primary">
           <Avatar name={task.assignee} size="sm" />

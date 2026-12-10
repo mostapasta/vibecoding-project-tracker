@@ -55,3 +55,57 @@ export function renderMarkdown(md = '') {
   if (list) out.push('</ul>');
   return out.join('');
 }
+
+// ---------------------------------------------------------------------------
+// M10 copy-context: serialize a task into a clean Markdown briefing for any AI.
+import { STAGES } from './constants.js';
+import { dueInfo, prettyDate } from './due.js';
+
+export function buildPromptContext(task) {
+  const status = STAGES.find((s) => s.id === task.status)?.label ?? task.status;
+  const due = task.dueDate ? `${prettyDate(task.dueDate)} (${dueInfo(task)?.label})` : 'No due date';
+  const ctx = hasRealContext(task) ? task.context.trim() : '_No context written yet._';
+  const meta = [
+    task.contextTool && `last used with ${task.contextTool}`,
+    task.contextUpdatedAt && `updated ${timeAgo(task.contextUpdatedAt)}`,
+  ].filter(Boolean).join(', ');
+
+  return [
+    `# Task: ${task.title}`,
+    '',
+    `- **Type:** ${task.type === 'bug' ? 'Bug' : 'Feature'}`,
+    `- **Status:** ${status}`,
+    `- **Owner:** ${task.assignee}`,
+    `- **Due:** ${due}`,
+    '',
+    '## Description',
+    task.description?.trim() || '_No description yet._',
+    '',
+    '## Context',
+    ctx,
+    '',
+    '---',
+    `_Briefing exported from VibeTrail${meta ? ` (${meta})` : ''}. ${
+      hasRealContext(task) ? 'Please read it and continue from "Pick up".' : 'Please read it and help me get started.'
+    }_`,
+    '',
+  ].join('\n');
+}
+
+/** Copy text to the clipboard, with a fallback for older browsers / http. */
+export async function copyText(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    const ok = document.execCommand('copy');
+    ta.remove();
+    return ok;
+  }
+}
