@@ -128,15 +128,22 @@ export default function App() {
   };
 
   // M12 secret-sauce: Vibe Focus mode — one task, a timer, and a reflection saved to Context.
-  const [focusId, setFocusId] = useState(null);
-  const focusTask = tasks.find((t) => t.id === focusId) ?? null;
+  const [focus, setFocus] = useState(null); // { id, prevStatus }
+  const focusTask = tasks.find((t) => t.id === focus?.id) ?? null;
 
   const startFocus = (task) => {
     if (task.status === 'todo') {
       setTasks((all) => all.map((t) => (t.id === task.id ? { ...t, status: 'in-progress' } : t)));
       push("Moved to In Progress. You're on it.");
     }
-    setFocusId(task.id);
+    setFocus({ id: task.id, prevStatus: task.status });
+  };
+
+  // Discard: nothing is saved, and an automatic move to In Progress is undone.
+  const discardFocus = () => {
+    if (focus) setTasks((all) => all.map((t) => (t.id === focus.id ? { ...t, status: focus.prevStatus } : t)));
+    setFocus(null);
+    push('Focus session discarded.');
   };
 
   const finishFocus = ({ task, minutes, outcome, note, status }) => {
@@ -149,7 +156,7 @@ export default function App() {
           : t
       )
     );
-    setFocusId(null);
+    setFocus(null);
     if (status === 'done' && task.status !== 'done') {
       push(`Shipped "${task.title}". Nice work!`);
       setBurst({ id: Date.now(), x: window.innerWidth / 2, y: window.innerHeight / 2 });
@@ -238,7 +245,7 @@ export default function App() {
           onCopy={copyContext}
         />
       )}
-      {focusTask && <FocusMode task={focusTask} onClose={() => setFocusId(null)} onFinish={finishFocus} />}
+      {focusTask && <FocusMode task={focusTask} onClose={discardFocus} onDiscard={discardFocus} onFinish={finishFocus} />}
       <Confetti burst={burst} />
       <ToastStack toasts={toasts} />
     </div>

@@ -65,21 +65,22 @@ body::after  { background: #F0ABFC; bottom: -12rem; right: -8rem; } /* fuchsia-3
 /* M12 secret-sauce: Vibe Focus mode */
 @keyframes focus-in { from { opacity: 0; } to { opacity: 1; } }
 @keyframes reflect-in { from { opacity: 0; transform: translateY(12px) scale(0.98); } to { opacity: 1; transform: none; } }
-.focus-in { animation: focus-in 400ms ease-out; }
+.focus-in { animation: focus-in 250ms ease-out; }
+.focus-panel { animation: reflect-in 300ms ease-out; }
 .reflect-in { animation: reflect-in 400ms ease-out; }
 
 .aurora { position: absolute; border-radius: 9999px; filter: blur(90px); opacity: 0.55; will-change: transform; }
-.aurora-1 { width: 46rem; height: 46rem; left: -12rem; top: -14rem; background: #6366F1; animation: drift-1 18s ease-in-out infinite alternate; }
-.aurora-2 { width: 40rem; height: 40rem; right: -10rem; top: 10rem; background: #C026D3; animation: drift-2 22s ease-in-out infinite alternate; }
-.aurora-3 { width: 36rem; height: 36rem; left: 25%; bottom: -18rem; background: #0EA5E9; opacity: 0.4; animation: drift-3 26s ease-in-out infinite alternate; }
+.aurora-1 { width: 26rem; height: 26rem; left: -8rem; top: -10rem; background: #6366F1; animation: drift-1 18s ease-in-out infinite alternate; }
+.aurora-2 { width: 24rem; height: 24rem; right: -9rem; top: 8rem; background: #C026D3; animation: drift-2 22s ease-in-out infinite alternate; }
+.aurora-3 { width: 22rem; height: 22rem; left: 20%; bottom: -12rem; background: #0EA5E9; opacity: 0.4; animation: drift-3 26s ease-in-out infinite alternate; }
 .aurora.is-running { animation-duration: 9s; opacity: 0.7; }
-@keyframes drift-1 { to { transform: translate(18rem, 10rem) scale(1.15); } }
-@keyframes drift-2 { to { transform: translate(-16rem, 8rem) scale(0.9); } }
-@keyframes drift-3 { to { transform: translate(-10rem, -12rem) scale(1.2); } }
+@keyframes drift-1 { to { transform: translate(12rem, 8rem) scale(1.15); } }
+@keyframes drift-2 { to { transform: translate(-10rem, 6rem) scale(0.9); } }
+@keyframes drift-3 { to { transform: translate(-6rem, -8rem) scale(1.2); } }
 
 @keyframes breathe { 0%, 100% { filter: drop-shadow(0 0 10px rgba(192, 132, 252, 0.35)); } 50% { filter: drop-shadow(0 0 28px rgba(192, 132, 252, 0.7)); } }
 .ring-breathe { animation: breathe 4s ease-in-out infinite; }
 
 @media (prefers-reduced-motion: reduce) {
-  .aurora, .ring-breathe, .focus-in, .reflect-in { animation: none !important; }
+  .aurora, .ring-breathe, .focus-in, .reflect-in, .focus-panel { animation: none !important; }
 }

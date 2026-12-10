@@ -42,13 +42,14 @@ function chime() {
   }
 }
 
-export default function FocusMode({ task, onClose, onFinish }) {
+export default function FocusMode({ task, onClose, onFinish, onDiscard }) {
   const [minutes, setMinutes] = useState(25);
   const [remaining, setRemaining] = useState(25 * 60);
   const [running, setRunning] = useState(false);
   const [phase, setPhase] = useState('focus'); // 'focus' | 'reflect'
   const [note, setNote] = useState('');
   const [outcome, setOutcome] = useState('worked');
+  const [confirmDiscard, setConfirmDiscard] = useState(false);
   const [status, setStatus] = useState(task.status === 'todo' ? 'in-progress' : task.status);
   const endAt = useRef(null);
   const noteRef = useRef(null);
@@ -84,8 +85,8 @@ export default function FocusMode({ task, onClose, onFinish }) {
 
   useEffect(() => {
     const onKey = (e) => {
-      if (e.key === 'Escape') onClose();
-      if (e.key === ' ' && phase === 'focus' && !/TEXTAREA|INPUT|BUTTON/.test(document.activeElement?.tagName)) {
+      if (e.key === 'Escape') (started || phase === 'reflect' ? setConfirmDiscard((v) => !v) : onDiscard());
+      if (e.key === ' ' && phase === 'focus' && !confirmDiscard && !/TEXTAREA|INPUT|BUTTON/.test(document.activeElement?.tagName)) {
         e.preventDefault();
         toggle();
       }
@@ -130,36 +131,55 @@ export default function FocusMode({ task, onClose, onFinish }) {
   const progress = 1 - remaining / total;
 
   return (
-    <div role="dialog" aria-modal="true" aria-label={`Focus on ${task.title}`} className="focus-in fixed inset-0 z-50 overflow-y-auto bg-[#0B0A1A] text-white">
-      {/* Aurora */}
-      <div aria-hidden className="pointer-events-none fixed inset-0 overflow-hidden">
+    <div className="focus-in fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-slate-900/40 p-4 backdrop-blur-md">
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-label={`Focus on ${task.title}`}
+        className="focus-panel relative w-full max-w-xl overflow-hidden rounded-[28px] border border-white/10 bg-[#0B0A1A] text-white shadow-2xl shadow-indigo-950/50"
+      >
+      {/* Aurora, inside the panel */}
+      <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
         <div className={`aurora aurora-1 ${running ? 'is-running' : ''}`} />
         <div className={`aurora aurora-2 ${running ? 'is-running' : ''}`} />
         <div className={`aurora aurora-3 ${running ? 'is-running' : ''}`} />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_0%,#0B0A1A_75%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_10%,rgba(11,10,26,0.85)_90%)]" />
       </div>
 
-      <header className="relative flex items-center justify-between px-8 py-6">
-        <p className="font-heading text-sm font-semibold tracking-wide text-white/60">
-          <span className="bg-gradient-to-r from-indigo-300 to-fuchsia-300 bg-clip-text text-transparent">VibeTrail</span> · Focus
+      <header className="relative flex items-center justify-between px-6 pt-5">
+        <p className="flex items-center gap-2 font-heading text-xs font-semibold uppercase tracking-[0.14em] text-white/60">
+          <span className={`h-2 w-2 rounded-full ${running ? 'animate-pulse bg-fuchsia-400' : 'bg-white/30'}`} /> Focus session
         </p>
-        <button onClick={onClose} className="flex items-center gap-2 rounded-full px-3 py-1.5 text-xs text-white/60 transition hover:bg-white/10 hover:text-white">
-          <kbd className="rounded border border-white/20 px-1.5 font-mono text-[10px]">Esc</kbd> Leave focus <XIcon size={14} />
+        <button
+          onClick={() => (started || phase === 'reflect' ? setConfirmDiscard(true) : onDiscard())}
+          className="flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium text-white/60 transition hover:bg-white/10 hover:text-white"
+        >
+          <XIcon size={14} /> Discard
         </button>
       </header>
 
-      <main className="relative mx-auto flex min-h-[calc(100vh-88px)] max-w-2xl flex-col items-center justify-center px-6 pb-16 text-center">
-        <div className="mb-4 flex items-center gap-3">
+      {confirmDiscard && (
+        <div className="reflect-in absolute inset-x-6 top-14 z-10 flex items-center justify-between gap-3 rounded-2xl border border-white/15 bg-[#1a1830]/95 px-4 py-3 text-sm shadow-xl backdrop-blur-md">
+          <span className="text-white/85">Discard this focus session? Nothing will be saved.</span>
+          <span className="flex shrink-0 gap-2">
+            <button onClick={() => setConfirmDiscard(false)} className="rounded-full px-3 py-1.5 text-xs font-medium text-white/70 hover:text-white">Keep going</button>
+            <button onClick={onDiscard} className="rounded-full bg-rose-500 px-3 py-1.5 text-xs font-semibold text-white hover:bg-rose-400">Discard</button>
+          </span>
+        </div>
+      )}
+
+      <main className="relative flex flex-col items-center px-8 pb-8 pt-6 text-center">
+        <div className="mb-3 flex items-center gap-3">
           <TypeBadge type={task.type} />
           <span className="flex items-center gap-2 text-xs text-white/60">
             <Avatar name={task.assignee} size="sm" /> {task.assignee}
           </span>
         </div>
-        <h1 className="font-heading text-3xl font-bold leading-tight tracking-tight sm:text-4xl">{task.title}</h1>
+        <h1 className="font-heading text-2xl font-bold leading-tight tracking-tight sm:text-3xl">{task.title}</h1>
 
         {phase === 'focus' ? (
           <>
-            <div className="mt-6 max-w-lg rounded-2xl border border-white/10 bg-white/[0.06] px-5 py-3 backdrop-blur-md">
+            <div className="mt-5 w-full rounded-2xl border border-white/10 bg-white/[0.06] px-5 py-3 backdrop-blur-md">
               <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-indigo-200/80">Your next step</p>
               <p className="mt-1 whitespace-pre-line text-sm text-white/85">
                 {step || task.description || 'Decide the smallest next step, then start the timer.'}
@@ -167,7 +187,7 @@ export default function FocusMode({ task, onClose, onFinish }) {
             </div>
 
             {/* Timer ring */}
-            <div className={`relative my-10 h-56 w-56 ${running ? 'ring-breathe' : ''}`}>
+            <div className={`relative my-7 h-48 w-48 ${running ? 'ring-breathe' : ''}`}>
               <svg viewBox="0 0 200 200" className="h-full w-full -rotate-90">
                 <defs>
                   <linearGradient id="focus-grad" x1="0" y1="0" x2="1" y2="1">
@@ -228,7 +248,7 @@ export default function FocusMode({ task, onClose, onFinish }) {
             <p className="mt-4 text-[11px] text-white/40">Space to start or pause</p>
           </>
         ) : (
-          <section className="reflect-in mt-8 w-full max-w-lg rounded-3xl border border-white/10 bg-white/[0.07] p-6 text-left backdrop-blur-xl">
+          <section className="reflect-in mt-6 w-full rounded-3xl border border-white/10 bg-white/[0.07] p-5 text-left backdrop-blur-xl">
             <p className="font-heading text-xl font-bold">
               {started ? `Nice session: ${elapsedMin} min of deep focus.` : 'Before you go…'}
             </p>
@@ -276,7 +296,7 @@ export default function FocusMode({ task, onClose, onFinish }) {
             </div>
 
             <div className="mt-6 flex items-center justify-end gap-2">
-              <button onClick={onClose} className="rounded-full px-4 py-2.5 text-sm font-medium text-white/60 hover:text-white">Skip</button>
+              <button onClick={() => setConfirmDiscard(true)} className="rounded-full px-4 py-2.5 text-sm font-medium text-white/60 hover:text-white">Discard</button>
               <button onClick={save} className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-indigo-500 to-fuchsia-500 px-6 py-2.5 text-sm font-semibold shadow-lg shadow-fuchsia-500/30 transition hover:brightness-110">
                 <CheckIcon size={15} /> Save to Context
               </button>
@@ -284,6 +304,7 @@ export default function FocusMode({ task, onClose, onFinish }) {
           </section>
         )}
       </main>
+      </div>
     </div>
   );
 }
