@@ -8,6 +8,7 @@ import TaskModal from './components/TaskModal.jsx';
 import { ToastStack, useToasts } from './components/Toast.jsx';
 import { PlusIcon } from './components/Icons.jsx';
 import TeamStrip from './components/TeamStrip.jsx';
+import AnchorBoard, { EMPTY_ANCHORS } from './components/AnchorBoard.jsx';
 
 /**
  * VibeTrail — Vibecoding Project Tracker.
@@ -77,6 +78,8 @@ export default function App() {
   // modal: null = closed, { task: null, status } = create, { task } = edit
   const [modal, setModal] = useState(null);
   const { toasts, push } = useToasts();
+  // M11 project-deliverables
+  const [anchors, setAnchors] = useLocalStorage('vibetracker.anchors', EMPTY_ANCHORS);
   const [highlightId, setHighlightId] = useState(null);
 
   // M8 due-tint: a ticking clock so card colors update by themselves.
@@ -137,6 +140,8 @@ export default function App() {
           <PlusIcon size={16} /> New task
         </button>
       </header>
+
+      <AnchorBoard anchors={anchors} onChange={setAnchors} />
 
       <TeamStrip tasks={tasks} />
 
