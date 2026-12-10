@@ -1,7 +1,9 @@
 import { GLASS } from '../lib/ui.js';
 import TypeBadge, { TYPE_STYLE } from './TypeBadge.jsx';
+import Avatar from './Avatar.jsx';
+import { TEAM } from '../lib/constants.js';
 
-export default function TaskCard({ task, onOpen }) {
+export default function TaskCard({ task, onOpen, onHandoff, highlighted }) {
   const open = () => onOpen(task);
   const type = TYPE_STYLE[task.type] ?? TYPE_STYLE.feature;
   return (
@@ -11,7 +13,7 @@ export default function TaskCard({ task, onOpen }) {
       onClick={open}
       onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), open())}
       aria-label={`Open task: ${task.title}`}
-      className={`${GLASS} group relative cursor-pointer overflow-hidden p-4 pl-5 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:bg-white/85 hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary`}
+      className={`${GLASS} group relative cursor-pointer overflow-hidden p-4 pl-5 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:bg-white/85 hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary ${highlighted ? 'handoff-flash' : ''}`}
     >
       <span aria-hidden className={`absolute inset-y-3 left-0 w-1 rounded-r-full ${type.bar}`} />
       <div className="flex items-start justify-between gap-3">
@@ -21,9 +23,26 @@ export default function TaskCard({ task, onOpen }) {
       {task.description && (
         <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-ink-muted">{task.description}</p>
       )}
-      <div className="mt-3 flex items-center justify-between text-xs text-ink-muted">
-        <span className="font-medium text-ink-primary">{task.assignee}</span>
-        {task.dueDate && <span className="font-mono">{task.dueDate}</span>}
+      {task.dueDate && <p className="mt-2 font-mono text-[11px] text-ink-muted">{task.dueDate}</p>}
+      <div className="mt-3 flex items-center justify-between gap-2 border-t border-slate-900/5 pt-3">
+        <span className="flex min-w-0 items-center gap-2 text-xs font-medium text-ink-primary">
+          <Avatar name={task.assignee} size="sm" />
+          <span className="truncate">{task.assignee}</span>
+        </span>
+        <label className="relative" onClick={(e) => e.stopPropagation()} onKeyDown={(e) => e.stopPropagation()}>
+          <span className="sr-only">Hand off {task.title} to</span>
+          <select
+            value=""
+            onChange={(e) => e.target.value && onHandoff(task, e.target.value)}
+            className="cursor-pointer appearance-none rounded-full border border-slate-200/80 bg-white/70 py-1 pl-3 pr-7 text-[11px] font-medium text-ink-muted transition hover:border-brand-primary/40 hover:text-brand-primary focus:outline-none focus:ring-2 focus:ring-brand-primary/30"
+          >
+            <option value="" disabled>Hand off to…</option>
+            {TEAM.filter((m) => m !== task.assignee).map((m) => (
+              <option key={m} value={m}>{m}</option>
+            ))}
+          </select>
+          <span aria-hidden className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-[9px] text-ink-muted">▼</span>
+        </label>
       </div>
     </article>
   );

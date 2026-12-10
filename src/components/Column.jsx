@@ -2,7 +2,7 @@ import { GLASS } from '../lib/ui.js';
 import { PlusIcon } from './Icons.jsx';
 import TaskCard from './TaskCard.jsx';
 
-export default function Column({ stage, tasks, onOpen, onAdd }) {
+export default function Column({ stage, tasks, onOpen, onAdd, onHandoff, highlightId }) {
   return (
     <section aria-labelledby={`col-${stage.id}`} className={`${GLASS} flex min-h-[26rem] flex-col p-3`}>
       <header className="mb-3 flex items-center justify-between px-1 pt-1">
@@ -26,7 +26,7 @@ export default function Column({ stage, tasks, onOpen, onAdd }) {
             Nothing here yet. Your next idea goes here.
           </p>
         ) : (
-          tasks.map((task) => <TaskCard key={task.id} task={task} onOpen={onOpen} />)
+          tasks.map((task) => <TaskCard key={task.id} task={task} onOpen={onOpen} onHandoff={onHandoff} highlighted={highlightId === task.id} />)
         )}
       </div>
     </section>

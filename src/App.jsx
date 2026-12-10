@@ -6,6 +6,7 @@ import Column from './components/Column.jsx';
 import TaskModal from './components/TaskModal.jsx';
 import { ToastStack, useToasts } from './components/Toast.jsx';
 import { PlusIcon } from './components/Icons.jsx';
+import TeamStrip from './components/TeamStrip.jsx';
 
 /**
  * VibeTrail — Vibecoding Project Tracker.
@@ -75,6 +76,7 @@ export default function App() {
   // modal: null = closed, { task: null, status } = create, { task } = edit
   const [modal, setModal] = useState(null);
   const { toasts, push } = useToasts();
+  const [highlightId, setHighlightId] = useState(null);
 
   const openCreate = (status = 'todo') => setModal({ task: null, status });
   const openEdit = (task) => setModal({ task });
@@ -97,6 +99,14 @@ export default function App() {
     close();
   };
 
+  // M7 task-owner: reassign and acknowledge visually (toast + card flash).
+  const handoff = (task, name) => {
+    setTasks((all) => all.map((t) => (t.id === task.id ? { ...t, assignee: name } : t)));
+    push(`Handed off to ${name}. They've got it.`);
+    setHighlightId(task.id);
+    setTimeout(() => setHighlightId((id) => (id === task.id ? null : id)), 1400);
+  };
+
   return (
     <div className="mx-auto min-h-screen max-w-[1400px] px-6 py-8 text-ink-primary">
       <header className="mb-8 flex flex-wrap items-end justify-between gap-4">
@@ -113,6 +123,8 @@ export default function App() {
         </button>
       </header>
 
+      <TeamStrip tasks={tasks} />
+
       <main className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
         {STAGES.map((stage) => (
           <Column
@@ -121,6 +133,8 @@ export default function App() {
             tasks={tasks.filter((t) => t.status === stage.id)}
             onOpen={openEdit}
             onAdd={openCreate}
+            onHandoff={handoff}
+            highlightId={highlightId}
           />
         ))}
       </main>

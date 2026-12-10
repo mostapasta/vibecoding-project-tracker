@@ -120,7 +120,7 @@ export default function TaskModal({ task, defaultStatus, onSave, onDelete, onClo
               </select>
             </div>
             <div>
-              <label htmlFor="f-assignee" className={LABEL}>Assignee</label>
+              <label htmlFor="f-assignee" className={LABEL}>Owner</label>
               <select id="f-assignee" value={draft.assignee} onChange={set('assignee')} className={INPUT}>
                 {TEAM.map((m) => <option key={m} value={m}>{m}</option>)}
               </select>

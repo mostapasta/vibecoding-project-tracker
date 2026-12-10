@@ -37,6 +37,11 @@ body::after  { background: #F0ABFC; bottom: -12rem; right: -8rem; } /* fuchsia-3
 @keyframes modal-in { from { opacity: 0; transform: translateY(8px) scale(0.98); } to { opacity: 1; transform: none; } }
 .toast-in { animation: toast-in 200ms ease-out; }
 .modal-in { animation: modal-in 200ms ease-out; }
+@keyframes handoff-flash {
+  0% { box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.55); }
+  100% { box-shadow: 0 0 0 14px rgba(99, 102, 241, 0); }
+}
+.handoff-flash { animation: handoff-flash 700ms ease-out 2; outline: 2px solid #6366F1; outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) {
-  .toast-in, .modal-in { animation: none; }
+  .toast-in, .modal-in, .handoff-flash { animation: none; }
 }
