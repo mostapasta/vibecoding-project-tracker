@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { PlusIcon } from './Icons.jsx';
 import TaskCard from './TaskCard.jsx';
+import DoneStack from './DoneStack.jsx';
 
 export default function Column({ stage, tasks, onOpen, onAdd, onHandoff, onCopy, onMove, onFocus, highlightId, now }) {
   const [over, setOver] = useState(false);
@@ -37,6 +38,8 @@ export default function Column({ stage, tasks, onOpen, onAdd, onHandoff, onCopy,
           <p className="rounded-3xl border border-dashed border-ink-primary/15 p-6 text-center text-xs text-ink-muted">
             Nothing here yet. Your next idea goes here.
           </p>
+        ) : stage.id === 'done' ? (
+          <DoneStack tasks={tasks} cardProps={{ onOpen, onHandoff, onCopy, onFocus, now, highlighted: false }} />
         ) : (
           tasks.map((task) => (
             <TaskCard key={task.id} task={task} onOpen={onOpen} onHandoff={onHandoff} onCopy={onCopy} onFocus={onFocus} highlighted={highlightId === task.id} now={now} />

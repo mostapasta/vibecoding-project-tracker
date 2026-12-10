@@ -93,3 +93,4 @@ export const TargetIcon = make(
 );
 export const PauseIcon = make(<path d="M8 5v14M16 5v14" />);
 export const StartIcon = make(<path d="m7 4 13 8-13 8V4z" />);
+export const PencilIcon = make(<path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z" />);
