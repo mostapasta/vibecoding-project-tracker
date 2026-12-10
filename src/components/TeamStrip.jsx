@@ -1,35 +1,69 @@
 import { TEAM } from '../lib/constants.js';
 import Avatar, { memberStyle } from './Avatar.jsx';
 
-/** "Who's driving" strip: what each teammate is working on right now. */
+function Ring({ value, stroke, track }) {
+  const r = 26;
+  const c = 2 * Math.PI * r;
+  return (
+    <div className="relative h-16 w-16 shrink-0">
+      <svg viewBox="0 0 64 64" className="h-full w-full -rotate-90">
+        <circle cx="32" cy="32" r={r} fill="none" stroke={track} strokeWidth="6" />
+        <circle
+          cx="32"
+          cy="32"
+          r={r}
+          fill="none"
+          stroke={stroke}
+          strokeWidth="6"
+          strokeLinecap="round"
+          strokeDasharray={c}
+          strokeDashoffset={c * (1 - value / 100)}
+          style={{ transition: 'stroke-dashoffset 600ms ease' }}
+        />
+      </svg>
+      <span className="absolute inset-0 flex items-center justify-center text-sm font-semibold text-ink-primary">{value}</span>
+    </div>
+  );
+}
+
+/** "Who's driving" (M7): each teammate's progress ring + what they're on right now. */
 export default function TeamStrip({ tasks }) {
   return (
-    <section aria-label="Who's driving" className="mb-6 flex flex-wrap gap-3">
+    <ul className="flex flex-col gap-4">
       {TEAM.map((name) => {
-        const mine = tasks.filter((t) => t.assignee === name && t.status !== 'done');
-        const driving = mine.find((t) => t.status === 'in-progress') ?? mine[0];
+        const mine = tasks.filter((t) => t.assignee === name);
+        const done = mine.filter((t) => t.status === 'done').length;
+        const pct = mine.length ? Math.round((done / mine.length) * 100) : 0;
+        const open = mine.filter((t) => t.status !== 'done');
+        const driving = open.find((t) => t.status === 'in-progress') ?? open[0];
+        const s = memberStyle(name);
         return (
-          <div key={name} className="flex min-w-[14rem] flex-1 items-center gap-3 rounded-2xl border border-white/60 bg-white/50 px-4 py-3 backdrop-blur-md">
-            <Avatar name={name} size="lg" />
+          <li key={name} className="flex items-center gap-4">
+            <Ring value={pct} stroke={s.stroke} track={s.track} />
             <div className="min-w-0">
-              <p className="text-sm font-semibold text-ink-primary">
+              <p className="flex items-center gap-2 font-heading text-[15px] font-semibold text-ink-primary">
                 {name}
-                <span className="ml-2 text-[11px] font-medium text-ink-muted">{memberStyle(name).role}</span>
+                <span className="text-[11px] font-medium text-ink-muted">{s.role}</span>
               </p>
-              <p className="truncate text-xs text-ink-muted">
-                {driving ? (
-                  <>Driving: <span className="text-ink-primary">{driving.title}</span></>
-                ) : (
-                  'Free to pick something up'
-                )}
+              <p className="line-clamp-2 text-[13px] leading-snug text-ink-muted">
+                {driving ? <>Driving: {driving.title}</> : 'Free to pick something up'}
               </p>
             </div>
-            <span className="ml-auto rounded-full bg-slate-900/5 px-2 py-0.5 text-[11px] font-semibold text-ink-primary" title="Open tasks">
-              {mine.length}
-            </span>
-          </div>
+          </li>
         );
       })}
-    </section>
+    </ul>
+  );
+}
+
+export function MemberStack() {
+  return (
+    <div className="flex items-center">
+      {TEAM.map((n, i) => (
+        <span key={n} className={i ? '-ml-3' : ''}>
+          <Avatar name={n} size="xl" ring="ring-surface-card" />
+        </span>
+      ))}
+    </div>
   );
 }

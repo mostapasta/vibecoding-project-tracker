@@ -24,7 +24,7 @@ export function ToastStack({ toasts }) {
           key={t.id}
           className="toast-in flex items-center gap-2 rounded-full bg-ink-primary/90 px-4 py-2 text-sm text-white shadow-lg backdrop-blur-md"
         >
-          <CheckIcon size={14} className="text-type-feature" />
+          <CheckIcon size={14} className="text-pastel-sky" />
           {t.message}
         </div>
       ))}

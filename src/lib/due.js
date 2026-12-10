@@ -34,18 +34,18 @@ export function dueInfo(task, now = Date.now()) {
 
 // Tailwind classes per state (DESIGN.md §2 due-* tokens).
 export const DUE_STYLE = {
-  safe: { chip: 'bg-due-safe/10 text-due-safe ring-due-safe/25', dot: 'bg-due-safe', card: '' },
+  safe: { chip: 'bg-white/65 text-ink-primary', dot: 'bg-due-safe', card: '' },
   warning: {
-    chip: 'bg-due-warning/15 text-amber-700 ring-due-warning/40',
-    dot: 'bg-due-warning animate-pulse',
-    card: 'bg-amber-50/80 ring-1 ring-due-warning/40',
+    chip: 'bg-due-warning text-ink-primary',
+    dot: 'bg-ink-primary animate-pulse',
+    card: 'ring-[3px] ring-due-warning ring-offset-4 ring-offset-surface-page',
   },
   overdue: {
-    chip: 'bg-due-overdue/10 text-due-overdue ring-due-overdue/30',
-    dot: 'bg-due-overdue',
-    card: 'bg-red-50/80 ring-1 ring-due-overdue/40',
+    chip: 'bg-due-overdue text-white',
+    dot: 'bg-white',
+    card: 'ring-[3px] ring-due-overdue ring-offset-4 ring-offset-surface-page',
   },
-  neutral: { chip: 'bg-due-neutral/15 text-slate-500 ring-due-neutral/30', dot: 'bg-due-neutral', card: 'opacity-75 saturate-50' },
+  neutral: { chip: 'bg-white/60 text-ink-muted', dot: 'bg-due-neutral', card: 'grayscale-[85%] opacity-70' },
 };
 
 const fmt = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short' });

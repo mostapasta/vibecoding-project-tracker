@@ -6,30 +6,25 @@ export const TYPE_STYLE = {
     label: 'Feature',
     Icon: SparkIcon,
     text: 'text-type-feature',
-    bg: 'bg-type-feature/10',
-    ring: 'ring-type-feature/30',
-    bar: 'bg-type-feature',
+    fill: 'bg-pastel-sky',
+    pill: 'bg-deep-sky text-white',
   },
   bug: {
     label: 'Bug',
     Icon: BugIcon,
     text: 'text-type-bug',
-    bg: 'bg-type-bug/10',
-    ring: 'ring-type-bug/30',
-    bar: 'bg-type-bug',
+    fill: 'bg-pastel-pink',
+    pill: 'bg-deep-pink text-white',
   },
 };
 
-export default function TypeBadge({ type, iconOnly = false }) {
+export default function TypeBadge({ type, size = 'md' }) {
   const s = TYPE_STYLE[type] ?? TYPE_STYLE.feature;
+  const pad = size === 'lg' ? 'px-4 py-1.5 text-sm' : 'px-3 py-1 text-xs';
   return (
-    <span
-      title={s.label}
-      className={`inline-flex shrink-0 items-center gap-1 rounded-full ${s.bg} ${s.text} ring-1 ${s.ring} ${iconOnly ? 'p-1.5' : 'px-2 py-0.5'} text-[11px] font-semibold`}
-    >
-      <s.Icon size={12} />
-      {!iconOnly && s.label}
-      {iconOnly && <span className="sr-only">{s.label}</span>}
+    <span className={`inline-flex shrink-0 items-center gap-1.5 rounded-full font-semibold ${s.pill} ${pad}`}>
+      <s.Icon size={size === 'lg' ? 15 : 13} />
+      {s.label}
     </span>
   );
 }

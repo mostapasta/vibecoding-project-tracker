@@ -12,13 +12,13 @@
 
 One sentence that captures the feeling the tracker should leave you with.
 
-Minimal, modern and airy: frosted-glass cards floating over a soft, blurred pastel gradient, with color used only when it means something.
+Warm, friendly and calm: a cream desk with bold pastel blocks, big confident type and one black accent, like a well-organised studio planner.
 
 Two or three references that capture the vibe (links to dribbble shots, screenshots of apps you admire, Pinterest boards — anything visual):
 
-- Apple visionOS / macOS Sonoma: frosted glass panels with backdrop blur over soft color
+- Pastel team-planner dashboards on Dribbble: cream canvas, light blue / pink / butter / lilac blocks, rounded 28–32 px corners
+- Segmented progress gauges and ring charts for at-a-glance progress
 - Linear (linear.app): restraint, crisp type, colour only as signal
-- Raycast: modern glass UI, clean spacing, one strong accent
 
 Anti-references — what we are explicitly **not** trying to look like:
 
@@ -32,28 +32,28 @@ These are the colors the build milestones will reference. Once chosen, paste the
 
 | Token | Hex | Where it shows up |
 |---|---|---|
-| `brand-primary` | `#6366F1` | Header, "+" button, focus rings |
-| `brand-accent` | `#A855F7` | Highlights, hover states, links |
-| `surface-page` | `#EEF2FF → #FAE8FF → #E0F2FE (gradient)` | Page background |
-| `surface-card` | `#FFFFFF at 70% + backdrop-blur` | Card background |
-| `text-primary` | `#0F172A` | Body text |
-| `text-muted` | `#64748B` | Captions, dates, counts |
+| `brand-primary` | `#1C1B17 (ink black)` | Header, "+" button, focus rings |
+| `brand-accent` | `#2F5EB8 (deep blue)` | Highlights, hover states, links |
+| `surface-page` | `#F5EFE1 (warm cream)` | Page background |
+| `surface-card` | `#FFFDF8` | Card background |
+| `text-primary` | `#1C1B17` | Body text |
+| `text-muted` | `#6F6A5C` | Captions, dates, counts |
 
 ### Task type (M6 `tag-style`)
 
 | Token | Hex | When used |
 |---|---|---|
-| `type-feature` | `#10B981` | Cards tagged `feature` (accent stripe + icon) |
-| `type-bug` | `#F43F5E` | Cards tagged `bug` (accent stripe + icon) |
+| `type-feature` | `#B9D3F5 fill · #2F5EB8 pill` | Cards tagged `feature` (accent stripe + icon) |
+| `type-bug` | `#F2AAD4 fill · #B4407F pill` | Cards tagged `bug` (accent stripe + icon) |
 
 ### Due-date states (M8 `due-tint`)
 
 | Token | Hex | When used |
 |---|---|---|
-| `due-safe` | `#22C55E` | More than 2 days out |
+| `due-safe` | `#4F8A3C` | More than 2 days out |
 | `due-warning` | `#F59E0B` | Less than 24 hours |
-| `due-overdue` | `#EF4444` | Past due |
-| `due-neutral` | `#94A3B8` | Done (overrides date) |
+| `due-overdue` | `#E0433A` | Past due |
+| `due-neutral` | `#A8A291 (card greys out)` | Done (overrides date) |
 
 ## 3. Typography
 
@@ -75,9 +75,9 @@ Suggested sizes (override only if the design demands it):
 
 One short sentence per element. These set the tone for the build phase. The modal and the anchor board should both feel like they came from this doc, whichever AI teammate generated them.
 
-- **Cards:** Frosted glass (white/70, backdrop-blur-md), 1px white/60 border, rounded-2xl, a small type-colour pill; lift slightly with a soft shadow on hover.
-- **Buttons:** Primary is a subtle brand-primary → brand-accent gradient with white text, rounded-full and generous padding; secondary is a glass ghost button.
-- **Modal:** Centered, max-w-lg, rounded-3xl frosted glass (white/80, backdrop-blur-xl) over a slate-900/30 blurred backdrop; fields stacked with clear labels.
+- **Cards:** Solid pastel blocks (light blue = feature, pink = bug), rounded-[28px], dark ink text for contrast, type pill top-left, owner avatars bottom-left; lift with a soft shadow on hover.
+- **Buttons:** Primary is a solid black pill with a white circular icon; secondary is a sand pill; small actions are white/60 round buttons.
+- **Modal:** Centered, max-w-4xl, rounded-[32px] cream-white panel over a warm 40% backdrop; fields left, Context right.
 - **Empty states:** Dashed border, muted text, always encouraging, never sad.
 - **Drag affordance (if used):** Status dropdown first; if drag is added as secret sauce, the card lifts with a shadow and the target column gets a brand-accent outline.
 
@@ -98,7 +98,7 @@ Three lines of microcopy that capture the tone of the product. Keep it short —
 The tracker probably doesn't need a logo, but it does need a name and a wordmark style.
 
 - **Product name:** VibeTrail
-- **Wordmark style:** "VibeTrail" in Plus Jakarta Sans bold with a brand-primary → brand-accent gradient text fill. No icon.
+- **Wordmark style:** "VibeTrail" in a small black pill above a large greeting ("Good afternoon, Pasta 👋").
 
 ## 7. Out of scope (this hackathon)
 

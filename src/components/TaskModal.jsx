@@ -59,7 +59,7 @@ export default function TaskModal({ task, defaultStatus, onSave, onDelete, onClo
 
   return (
     <div
-      className="fixed inset-0 z-40 flex items-center justify-center bg-slate-900/30 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-40 flex items-center justify-center bg-[#2A2618]/40 p-4 backdrop-blur-sm"
       onMouseDown={(e) => e.target === e.currentTarget && onClose()}
     >
       <form
@@ -67,7 +67,7 @@ export default function TaskModal({ task, defaultStatus, onSave, onDelete, onClo
         aria-modal="true"
         aria-labelledby="task-modal-title"
         onSubmit={submit}
-        className="modal-in flex max-h-[90vh] w-full max-w-4xl flex-col overflow-hidden rounded-3xl border border-white/70 bg-white/80 shadow-2xl backdrop-blur-xl"
+        className="modal-in flex max-h-[90vh] w-full max-w-4xl flex-col overflow-hidden rounded-[32px] bg-surface-card shadow-2xl"
       >
         <header className="flex items-center justify-between px-6 pt-6">
           <div className="flex items-center gap-3">
@@ -106,12 +106,12 @@ export default function TaskModal({ task, defaultStatus, onSave, onDelete, onClo
 
           <fieldset>
             <legend className={LABEL}>Type</legend>
-            <div className="grid grid-cols-2 gap-2 rounded-xl bg-slate-900/5 p-1">
+            <div className="grid grid-cols-2 gap-2 rounded-full bg-surface-sand p-1">
               {TYPES.map((t) => {
                 const st = TYPE_STYLE[t.id];
                 const on = draft.type === t.id;
                 return (
-                  <label key={t.id} className={`flex cursor-pointer items-center justify-center gap-2 rounded-lg px-3 py-2 text-sm font-medium transition has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-brand-primary ${on ? `bg-white shadow-sm ${st.text}` : 'text-ink-muted hover:text-ink-primary'}`}>
+                  <label key={t.id} className={`flex cursor-pointer items-center justify-center gap-2 rounded-full px-3 py-2 text-sm font-medium transition has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-brand-primary ${on ? `bg-white shadow-sm ${st.text}` : 'text-ink-muted hover:text-ink-primary'}`}>
                     <input type="radio" name="type" value={t.id} checked={on} onChange={set('type')} className="sr-only" />
                     <st.Icon size={15} />
                     {t.label}
@@ -152,7 +152,7 @@ export default function TaskModal({ task, defaultStatus, onSave, onDelete, onClo
           />
         </div>
 
-        <footer className="flex items-center justify-between gap-3 border-t border-slate-900/5 bg-white/40 px-6 py-4">
+        <footer className="flex items-center justify-between gap-3 border-t border-surface-sand bg-surface-page/60 px-6 py-4">
           {isEdit ? (
             confirmDelete ? (
               <div className="flex items-center gap-2 text-xs text-ink-muted">

@@ -7,7 +7,9 @@ import Column from './components/Column.jsx';
 import TaskModal from './components/TaskModal.jsx';
 import { ToastStack, useToasts } from './components/Toast.jsx';
 import { PlusIcon } from './components/Icons.jsx';
-import TeamStrip from './components/TeamStrip.jsx';
+import TeamStrip, { MemberStack } from './components/TeamStrip.jsx';
+import ProgressGauge from './components/ProgressGauge.jsx';
+import { PANEL } from './lib/ui.js';
 import AnchorBoard, { EMPTY_ANCHORS } from './components/AnchorBoard.jsx';
 import Confetti from './components/Confetti.jsx';
 import FocusMode from './components/FocusMode.jsx';
@@ -170,7 +172,7 @@ export default function App() {
   useEffect(() => {
     const onKey = (e) => {
       const typing = /INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName);
-      if (document.querySelector('[aria-label^="Focus on"]')) return;
+      if (document.querySelector('[role="dialog"][aria-label^="Focus on"]')) return;
       if (!typing && !e.metaKey && !e.ctrlKey && !e.altKey && e.key.toLowerCase() === 'n') {
         e.preventDefault();
         setModal((m) => m ?? { task: null, status: 'todo' });
@@ -195,44 +197,80 @@ export default function App() {
     setTimeout(() => setHighlightId((id) => (id === task.id ? null : id)), 1400);
   };
 
+  // Sidebar numbers: weighted progress across the board.
+  const WEIGHT = { todo: 0, 'in-progress': 0.35, review: 0.7, done: 1 };
+  const percent = tasks.length ? Math.round((tasks.reduce((sum, t) => sum + (WEIGHT[t.status] ?? 0), 0) / tasks.length) * 100) : 0;
+  const doneCount = tasks.filter((t) => t.status === 'done').length;
+  const hour = new Date(now).getHours();
+  const greeting = hour < 12 ? 'Good morning' : hour < 18 ? 'Good afternoon' : 'Good evening';
+
   return (
-    <div className="mx-auto min-h-screen max-w-[1400px] px-6 py-8 text-ink-primary">
-      <header className="mb-8 flex flex-wrap items-end justify-between gap-4">
+    <div className="mx-auto min-h-screen max-w-[1600px] px-5 py-8 text-ink-primary lg:px-8">
+      <header className="mb-8 flex flex-wrap items-center justify-between gap-6">
         <div>
-          <h1 className="font-heading text-3xl font-extrabold tracking-tight">
-            <span className="bg-gradient-to-r from-brand-primary to-brand-accent bg-clip-text text-transparent">
-              VibeTrail
-            </span>
+          <p className="mb-2 inline-flex items-center gap-2 rounded-full bg-ink-primary px-3 py-1 text-xs font-semibold text-white">
+            VibeTrail <span className="font-normal text-white/60">· every task, every prompt, from intent to ship</span>
+          </p>
+          <h1 className="font-heading text-4xl font-semibold tracking-tight sm:text-5xl">
+            {greeting}, Pasta <span className="wave inline-block origin-[70%_70%]">👋</span>
           </h1>
-          <p className="mt-1 text-sm text-ink-muted">Every task, every prompt, from intent to ship.</p>
         </div>
-        <button onClick={() => openCreate()} className={BTN_PRIMARY}>
-          <PlusIcon size={16} /> New task
-          <kbd className="ml-1 rounded-md bg-white/25 px-1.5 py-0.5 font-mono text-[10px] font-medium">N</kbd>
+        <button onClick={() => openCreate()} className={`${BTN_PRIMARY} py-2 pl-2 pr-5 text-base`}>
+          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-ink-primary">
+            <PlusIcon size={18} />
+          </span>
+          New task
+          <kbd className="ml-1 rounded-md bg-white/15 px-1.5 py-0.5 font-mono text-[10px] font-medium">N</kbd>
         </button>
       </header>
 
-      <AnchorBoard anchors={anchors} onChange={setAnchors} />
+      <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_320px]">
+        <div className="min-w-0">
+          <AnchorBoard anchors={anchors} onChange={setAnchors} />
 
-      <TeamStrip tasks={tasks} />
+          <main className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-4">
+            {STAGES.map((stage) => (
+              <Column
+                key={stage.id}
+                stage={stage}
+                tasks={tasks.filter((t) => t.status === stage.id)}
+                onOpen={openEdit}
+                onAdd={openCreate}
+                onHandoff={handoff}
+                onCopy={copyContext}
+                onMove={moveTask}
+                onFocus={startFocus}
+                highlightId={highlightId}
+                now={now}
+              />
+            ))}
+          </main>
+        </div>
 
-      <main className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
-        {STAGES.map((stage) => (
-          <Column
-            key={stage.id}
-            stage={stage}
-            tasks={tasks.filter((t) => t.status === stage.id)}
-            onOpen={openEdit}
-            onAdd={openCreate}
-            onHandoff={handoff}
-            onCopy={copyContext}
-            onMove={moveTask}
-            onFocus={startFocus}
-            highlightId={highlightId}
-            now={now}
-          />
-        ))}
-      </main>
+        <aside className="flex flex-col gap-5 lg:sticky lg:top-6 lg:self-start">
+          <section className={`${PANEL} p-6`} aria-labelledby="progress-title">
+            <h2 id="progress-title" className="font-heading text-lg font-semibold">Overall progress</h2>
+            <div className="mt-4">
+              <ProgressGauge percent={percent} />
+            </div>
+            <p className="mt-3 text-center text-xs text-ink-muted">
+              {doneCount} of {tasks.length} tasks shipped
+            </p>
+          </section>
+
+          <section className={`${PANEL} p-6`} aria-labelledby="team-title">
+            <div className="mb-5 flex items-center justify-between">
+              <h2 id="team-title" className="font-heading text-lg font-semibold">Who's driving</h2>
+              <span className="text-xs font-medium text-deep-sky">% shipped</span>
+            </div>
+            <TeamStrip tasks={tasks} />
+            <div className="mt-6 border-t border-surface-sand pt-5">
+              <p className="mb-3 font-heading text-sm font-semibold">Members</p>
+              <MemberStack />
+            </div>
+          </section>
+        </aside>
+      </div>
 
       {modal && (
         <TaskModal

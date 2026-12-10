@@ -3,10 +3,10 @@ import { BookIcon, ExternalIcon, FileIcon, PlayIcon, PresentationIcon, XIcon } f
 
 // M11 project-deliverables: the four final-project anchors, pinned above the board.
 export const DELIVERABLES = [
-  { id: 'presentation', label: 'Presentation', hint: 'Slides link', Icon: PresentationIcon, tint: 'from-indigo-400 to-violet-500' },
-  { id: 'demo', label: 'Demo', hint: 'Live URL or video', Icon: PlayIcon, tint: 'from-fuchsia-400 to-pink-500' },
-  { id: 'report', label: 'Report', hint: 'Doc or PDF link', Icon: FileIcon, tint: 'from-sky-400 to-cyan-500' },
-  { id: 'documentation', label: 'Documentation', hint: 'Repo, README or wiki', Icon: BookIcon, tint: 'from-emerald-400 to-teal-500' },
+  { id: 'presentation', label: 'Presentation', hint: 'Slides link', Icon: PresentationIcon, tint: 'bg-pastel-butter' },
+  { id: 'demo', label: 'Demo', hint: 'Live URL or video', Icon: PlayIcon, tint: 'bg-pastel-pink' },
+  { id: 'report', label: 'Report', hint: 'Doc or PDF link', Icon: FileIcon, tint: 'bg-pastel-lilac' },
+  { id: 'documentation', label: 'Documentation', hint: 'Repo, README or wiki', Icon: BookIcon, tint: 'bg-pastel-sky' },
 ];
 
 export const EMPTY_ANCHORS = { presentation: '', demo: '', report: '', documentation: '' };
@@ -45,18 +45,18 @@ function AnchorCard({ item, value, onSave }) {
   };
 
   return (
-    <div className={`group flex flex-col gap-3 rounded-2xl border bg-white/60 p-4 backdrop-blur-md transition ${filled ? 'border-white/80 shadow-sm' : 'border-white/60'}`}>
+    <div className={`group flex flex-col gap-3 rounded-[24px] p-4 transition ${item.tint}`}>
       <div className="flex items-center gap-3">
-        <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br text-white shadow-sm ${item.tint}`}>
+        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/70 text-ink-primary">
           <item.Icon size={17} />
         </span>
         <div className="min-w-0 flex-1">
-          <p className="font-heading text-sm font-bold text-ink-primary">{item.label}</p>
-          <p className="truncate text-[11px] text-ink-muted">{filled ? host(value) : item.hint}</p>
+          <p className="font-heading text-[15px] font-semibold text-ink-primary">{item.label}</p>
+          <p className="truncate text-[11px] text-ink-primary/65">{filled ? host(value) : item.hint}</p>
         </div>
         <span
           title={filled ? 'Link added' : 'No link yet'}
-          className={`h-2.5 w-2.5 shrink-0 rounded-full transition ${filled ? 'bg-type-feature shadow-[0_0_0_4px_rgba(16,185,129,0.15)]' : 'border-2 border-ink-muted/40'}`}
+          className={`h-3 w-3 shrink-0 rounded-full transition ${filled ? 'bg-ink-primary shadow-[0_0_0_4px_rgba(255,255,255,0.7)]' : 'border-2 border-ink-primary/35'}`}
         >
           <span className="sr-only">{filled ? 'Link added' : 'No link yet'}</span>
         </span>
@@ -74,14 +74,14 @@ function AnchorCard({ item, value, onSave }) {
           onBlur={commit}
           onKeyDown={(e) => e.key === 'Enter' && e.currentTarget.blur()}
           aria-invalid={error}
-          className={`min-w-0 flex-1 rounded-lg border bg-white/80 px-2.5 py-1.5 text-xs text-ink-primary placeholder:text-ink-muted/70 focus:outline-none focus:ring-4 ${error ? 'border-type-bug focus:ring-type-bug/15' : 'border-slate-200/80 focus:border-brand-primary focus:ring-brand-primary/15'}`}
+          className={`min-w-0 flex-1 rounded-full border bg-white/75 px-3.5 py-2 text-xs text-ink-primary placeholder:text-ink-primary/45 focus:bg-white focus:outline-none focus:ring-4 ${error ? 'border-type-bug focus:ring-type-bug/20' : 'border-transparent focus:ring-white/70'}`}
         />
         {filled && (
           <>
-            <a href={value} target="_blank" rel="noreferrer" aria-label={`Open ${item.label}`} className="rounded-lg p-1.5 text-brand-primary transition hover:bg-brand-primary/10">
+            <a href={value} target="_blank" rel="noreferrer" aria-label={`Open ${item.label}`} className="rounded-full bg-white/60 p-2 text-ink-primary transition hover:bg-ink-primary hover:text-white">
               <ExternalIcon size={15} />
             </a>
-            <button type="button" onClick={() => (setDraft(''), onSave(''))} aria-label={`Remove ${item.label} link`} className="rounded-lg p-1.5 text-ink-muted transition hover:bg-slate-900/5 hover:text-type-bug">
+            <button type="button" onClick={() => (setDraft(''), onSave(''))} aria-label={`Remove ${item.label} link`} className="rounded-full p-2 text-ink-primary/60 transition hover:bg-white/60 hover:text-type-bug">
               <XIcon size={14} />
             </button>
           </>
@@ -95,15 +95,15 @@ function AnchorCard({ item, value, onSave }) {
 export default function AnchorBoard({ anchors, onChange }) {
   const done = DELIVERABLES.filter((d) => anchors[d.id]).length;
   return (
-    <section aria-labelledby="anchors-title" className="mb-6">
+    <section aria-labelledby="anchors-title" className="mb-8">
       <div className="mb-3 flex items-center justify-between gap-4">
-        <h2 id="anchors-title" className="font-heading text-xs font-bold uppercase tracking-[0.12em] text-ink-muted">
+        <h2 id="anchors-title" className="font-heading text-lg font-semibold text-ink-primary">
           Final-project deliverables
         </h2>
         <div className="flex items-center gap-2 text-[11px] font-medium text-ink-muted">
           <span>{done} of 4 linked</span>
-          <span className="h-1.5 w-24 overflow-hidden rounded-full bg-slate-900/10">
-            <span className="block h-full rounded-full bg-gradient-to-r from-brand-primary to-brand-accent transition-all duration-500" style={{ width: `${(done / 4) * 100}%` }} />
+          <span className="h-1.5 w-24 overflow-hidden rounded-full bg-surface-sand">
+            <span className="block h-full rounded-full bg-ink-primary transition-all duration-500" style={{ width: `${(done / 4) * 100}%` }} />
           </span>
         </div>
       </div>
