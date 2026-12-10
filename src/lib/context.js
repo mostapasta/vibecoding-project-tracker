@@ -109,3 +109,32 @@ export async function copyText(text) {
     return ok;
   }
 }
+
+// ---------------------------------------------------------------------------
+// M12 Focus mode helpers.
+const section = (md, name) => {
+  const m = (md || '').match(new RegExp(`##\\s*${name}\\s*\\n([\\s\\S]*?)(?=\\n##\\s|$)`, 'i'));
+  return m ? m[1].trim() : '';
+};
+
+const PLACEHOLDERS = [
+  'The exact next step for whoever (or whichever AI) continues.',
+  'Prompts or approaches you already used, and what happened.',
+];
+
+/** The "Pick up" line of a task's context: the next step to focus on. */
+export function nextStep(task) {
+  const s = section(task.context, 'Pick up');
+  return s && !PLACEHOLDERS.includes(s) ? s : '';
+}
+
+/** Append a line under "## Tried so far" (create the section if missing). */
+export function appendTried(context, line) {
+  let md = context || '';
+  const re = /(##\s*Tried so far\s*\n)([\s\S]*?)(?=\n##\s|$)/i;
+  if (!re.test(md)) return `${md.trimEnd()}\n\n## Tried so far\n${line}\n`;
+  return md.replace(re, (_, head, body) => {
+    const kept = body.trim() && !PLACEHOLDERS.includes(body.trim()) ? `${body.trimEnd()}\n` : '';
+    return `${head}${kept}${line}\n`;
+  });
+}

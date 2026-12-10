@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { STAGES, TEAM, newId } from './lib/constants.js';
-import { buildPromptContext, copyText } from './lib/context.js';
+import { appendTried, buildPromptContext, copyText } from './lib/context.js';
 import { useLocalStorage } from './lib/storage.js';
 import { BTN_PRIMARY } from './lib/ui.js';
 import Column from './components/Column.jsx';
@@ -9,6 +9,8 @@ import { ToastStack, useToasts } from './components/Toast.jsx';
 import { PlusIcon } from './components/Icons.jsx';
 import TeamStrip from './components/TeamStrip.jsx';
 import AnchorBoard, { EMPTY_ANCHORS } from './components/AnchorBoard.jsx';
+import Confetti from './components/Confetti.jsx';
+import FocusMode from './components/FocusMode.jsx';
 
 /**
  * VibeTrail — Vibecoding Project Tracker.
@@ -110,6 +112,67 @@ export default function App() {
     close();
   };
 
+  // M12 secret-sauce: drag cards across the board; shipping a task gets a celebration.
+  const [burst, setBurst] = useState(null);
+  const moveTask = (id, status, point) => {
+    const task = tasks.find((t) => t.id === id);
+    if (!task || task.status === status) return;
+    setTasks((all) => all.map((t) => (t.id === id ? { ...t, status } : t)));
+    if (status === 'done') {
+      push(`Shipped "${task.title}". Nice work!`);
+      setBurst({ id: Date.now(), ...point });
+      setTimeout(() => setBurst(null), 1300);
+    } else {
+      push(`Moved to ${STAGES.find((s) => s.id === status).label}.`);
+    }
+  };
+
+  // M12 secret-sauce: Vibe Focus mode — one task, a timer, and a reflection saved to Context.
+  const [focusId, setFocusId] = useState(null);
+  const focusTask = tasks.find((t) => t.id === focusId) ?? null;
+
+  const startFocus = (task) => {
+    if (task.status === 'todo') {
+      setTasks((all) => all.map((t) => (t.id === task.id ? { ...t, status: 'in-progress' } : t)));
+      push("Moved to In Progress. You're on it.");
+    }
+    setFocusId(task.id);
+  };
+
+  const finishFocus = ({ task, minutes, outcome, note, status }) => {
+    const stamp = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }).format(new Date());
+    const line = `- ${outcome.emoji} ${stamp}${minutes ? ` · ${minutes} min focus` : ''} · ${outcome.label}${note ? `: ${note}` : ''}`;
+    setTasks((all) =>
+      all.map((t) =>
+        t.id === task.id
+          ? { ...t, context: appendTried(t.context, line), contextUpdatedAt: new Date().toISOString(), status }
+          : t
+      )
+    );
+    setFocusId(null);
+    if (status === 'done' && task.status !== 'done') {
+      push(`Shipped "${task.title}". Nice work!`);
+      setBurst({ id: Date.now(), x: window.innerWidth / 2, y: window.innerHeight / 2 });
+      setTimeout(() => setBurst(null), 1300);
+    } else {
+      push('Saved to Context › Tried so far.');
+    }
+  };
+
+  // M12: press "N" anywhere to start a new task (ignored while typing).
+  useEffect(() => {
+    const onKey = (e) => {
+      const typing = /INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName);
+      if (document.querySelector('[aria-label^="Focus on"]')) return;
+      if (!typing && !e.metaKey && !e.ctrlKey && !e.altKey && e.key.toLowerCase() === 'n') {
+        e.preventDefault();
+        setModal((m) => m ?? { task: null, status: 'todo' });
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
+
   // M10 copy-context: one click -> clean Markdown briefing on the clipboard.
   const copyContext = async (task) => {
     const ok = await copyText(buildPromptContext(task));
@@ -138,6 +201,7 @@ export default function App() {
         </div>
         <button onClick={() => openCreate()} className={BTN_PRIMARY}>
           <PlusIcon size={16} /> New task
+          <kbd className="ml-1 rounded-md bg-white/25 px-1.5 py-0.5 font-mono text-[10px] font-medium">N</kbd>
         </button>
       </header>
 
@@ -155,6 +219,8 @@ export default function App() {
             onAdd={openCreate}
             onHandoff={handoff}
             onCopy={copyContext}
+            onMove={moveTask}
+            onFocus={startFocus}
             highlightId={highlightId}
             now={now}
           />
@@ -172,6 +238,8 @@ export default function App() {
           onCopy={copyContext}
         />
       )}
+      {focusTask && <FocusMode task={focusTask} onClose={() => setFocusId(null)} onFinish={finishFocus} />}
+      <Confetti burst={burst} />
       <ToastStack toasts={toasts} />
     </div>
   );

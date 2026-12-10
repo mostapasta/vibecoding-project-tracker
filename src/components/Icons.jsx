@@ -84,3 +84,12 @@ export const GripIcon = make(
     <circle cx="15" cy="18" r="1" />
   </>
 );
+export const TargetIcon = make(
+  <>
+    <circle cx="12" cy="12" r="10" />
+    <circle cx="12" cy="12" r="6" />
+    <circle cx="12" cy="12" r="2" />
+  </>
+);
+export const PauseIcon = make(<path d="M8 5v14M16 5v14" />);
+export const StartIcon = make(<path d="m7 4 13 8-13 8V4z" />);

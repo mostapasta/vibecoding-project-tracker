@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { GLASS } from '../lib/ui.js';
 import TypeBadge, { TYPE_STYLE } from './TypeBadge.jsx';
 import Avatar from './Avatar.jsx';
@@ -6,8 +7,10 @@ import { DUE_STYLE, dueInfo } from '../lib/due.js';
 import DueChip from './DueChip.jsx';
 import { hasRealContext } from '../lib/context.js';
 import CopyButton from './CopyButton.jsx';
+import { TargetIcon } from './Icons.jsx';
 
-export default function TaskCard({ task, onOpen, onHandoff, onCopy, highlighted, now }) {
+export default function TaskCard({ task, onOpen, onHandoff, onCopy, onFocus, highlighted, now }) {
+  const [dragging, setDragging] = useState(false);
   const open = () => onOpen(task);
   const type = TYPE_STYLE[task.type] ?? TYPE_STYLE.feature;
   const due = dueInfo(task, now);
@@ -16,10 +19,17 @@ export default function TaskCard({ task, onOpen, onHandoff, onCopy, highlighted,
     <article
       role="button"
       tabIndex={0}
+      draggable
+      onDragStart={(e) => {
+        e.dataTransfer.setData('text/plain', task.id);
+        e.dataTransfer.effectAllowed = 'move';
+        setDragging(true);
+      }}
+      onDragEnd={() => setDragging(false)}
       onClick={open}
       onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), open())}
       aria-label={`Open task: ${task.title}`}
-      className={`${GLASS} group relative cursor-pointer overflow-hidden p-4 pl-5 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:bg-white/85 hover:shadow-lg hover:opacity-100 hover:saturate-100 ${dueCard} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary ${highlighted ? 'handoff-flash' : ''}`}
+      className={`${GLASS} group relative overflow-hidden p-4 pl-5 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:bg-white/85 hover:shadow-lg hover:opacity-100 hover:saturate-100 ${dueCard} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary ${highlighted ? 'handoff-flash' : ''} ${dragging ? 'rotate-1 scale-[0.98] opacity-40' : ''} cursor-grab active:cursor-grabbing`}
     >
       <span aria-hidden className={`absolute inset-y-3 left-0 w-1 rounded-r-full ${type.bar}`} />
       <div className="flex items-start justify-between gap-3">
@@ -39,8 +49,18 @@ export default function TaskCard({ task, onOpen, onHandoff, onCopy, highlighted,
           )}
         </div>
       )}
-      <div className="mt-3">
+      <div className="mt-3 flex flex-wrap items-center gap-1.5">
         <CopyButton onCopy={() => onCopy(task)} />
+        {task.status !== 'done' && (
+          <button
+            type="button"
+            onClick={(e) => (e.stopPropagation(), onFocus(task))}
+            onKeyDown={(e) => e.stopPropagation()}
+            className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-brand-primary/10 to-brand-accent/10 px-2.5 py-1 text-[11px] font-semibold text-brand-accent ring-1 ring-brand-accent/25 transition hover:from-brand-primary hover:to-brand-accent hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary"
+          >
+            <TargetIcon size={12} /> Focus
+          </button>
+        )}
       </div>
       <div className="mt-3 flex items-center justify-between gap-2 border-t border-slate-900/5 pt-3">
         <span className="flex min-w-0 items-center gap-2 text-xs font-medium text-ink-primary">
